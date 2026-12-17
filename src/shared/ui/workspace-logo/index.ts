@@ -1,0 +1,1 @@
+export { WorkspaceLogo } from './WorkspaceLogo'
