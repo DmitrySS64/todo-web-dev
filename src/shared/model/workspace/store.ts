@@ -1,6 +1,7 @@
 import { Store, useStore } from '@tanstack/react-store'
 import type { Workspace } from './schema'
 import { readChangedWorkspace, readWorkspace, saveWorkspace } from './storage'
+import { createDemoNotebooks } from './demoData'
 
 export const store = new Store(readWorkspace())
 
@@ -38,4 +39,11 @@ export function updateWorkspace(update: (workspace: Workspace) => Workspace) {
     const storageStatus = status === 'unreadable' ? 'unreadable' : saveWorkspace(workspace)
     return { workspace, storageStatus }
   })
+}
+
+export function seedDemoWorkspace() {
+  updateWorkspace((workspace) => ({
+    ...workspace,
+    notebooks: createDemoNotebooks(),
+  }))
 }

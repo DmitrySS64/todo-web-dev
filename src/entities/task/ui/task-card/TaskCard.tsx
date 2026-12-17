@@ -13,15 +13,15 @@ type Props = TaskDetailsProps & {
 }
 
 export function TaskCard({
-  anchorId,
-  highlighted,
-  priority,
-  priorityLabel,
-  onComplete,
-  onEdit,
-  onDelete,
-  ...details
-}: Props) {
+                           anchorId,
+                           highlighted,
+                           priority,
+                           priorityLabel,
+                           onComplete,
+                           onEdit,
+                           onDelete,
+                           ...details
+                         }: Props) {
   return (
     <div
       id={anchorId}
@@ -29,7 +29,7 @@ export function TaskCard({
       tabIndex={highlighted ? -1 : undefined}
       aria-label={highlighted ? 'Найденное дело: ' + details.text : undefined}
       className={
-        'grid min-h-15 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-xl border p-2.5 motion-safe:animate-[enter_200ms_ease-out_both] xl:grid-cols-[auto_minmax(0,1fr)_auto] ' +
+        'grid min-h-15 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 rounded-xl border p-2.5 motion-safe:animate-[enter_200ms_ease-out_both] ' +
         (highlighted ? 'border-blue-700 bg-blue-50' : 'border-slate-200 bg-white')
       }
     >
@@ -42,7 +42,7 @@ export function TaskCard({
         {highlighted && <p className="text-xs font-semibold text-blue-800">Найденное дело</p>}
         <TaskDetails {...details} />
       </div>
-      <div className="col-start-2 flex flex-wrap items-center justify-end gap-1 xl:col-start-3">
+      <div className="flex shrink-0 items-center justify-end gap-1">
         {!details.completed && <PriorityLabel priority={priority}>{priorityLabel}</PriorityLabel>}
         <Button
           size="icon"
@@ -66,3 +66,4 @@ export function TaskCard({
     </div>
   )
 }
+

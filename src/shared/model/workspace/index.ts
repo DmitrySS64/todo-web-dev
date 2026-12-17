@@ -17,5 +17,6 @@ export {
   updateWorkspace,
   useStorageStatus,
   useWorkspace,
+  seedDemoWorkspace,
 } from './store'
 export { workspaceStorageKey, type StorageStatus } from './storage'
