@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 import { useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { clearSearchQuery, useSearchQuery } from '@/features/search'
 import { useWorkspace } from '@/shared/model/workspace'
-import { LinkButton } from '@/shared/ui'
-import { NotebookDetail } from './NotebookDetail'
+import { LinkButton } from '@/shared/routing'
+import { NotebookDetail } from '@/widgets/notebook-detail'
 
 export function NotebookPage() {
   const { notebookId } = useParams()

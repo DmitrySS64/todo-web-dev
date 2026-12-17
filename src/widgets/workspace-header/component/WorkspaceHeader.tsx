@@ -1,13 +1,10 @@
-import { Settings2 } from 'lucide-react'
-import { useState } from 'react'
 import { useMatch, useSearchParams } from 'react-router-dom'
-import { NewNotebookButton } from '@/features/notebook-editor'
-import { PreferencesDialog } from '@/features/preferences'
 import { clearSearchQuery, setSearchQuery, useSearchQuery } from '@/features/search'
-import { Button, SearchField, WorkspaceHeader as WorkspaceHeaderView } from '@/shared/ui'
+import { SearchField } from '@/shared/ui'
+import { WorkspaceHeaderActions } from './actions'
+import { WorkspaceLogo } from './logo'
 
 export function WorkspaceHeader() {
-  const [settingsOpen, setSettingsOpen] = useState(false)
   const [params, setParams] = useSearchParams()
   const notebookId = useMatch('/notebooks/:notebookId')?.params.notebookId
   const query = useSearchQuery(notebookId)
@@ -27,33 +24,19 @@ export function WorkspaceHeader() {
   }
 
   return (
-    <>
-      <WorkspaceHeaderView
-        onGoHome={() => clearSearchQuery()}
-        search={
+    <header className="border-b border-slate-200 bg-white">
+      <div className="mx-auto grid min-h-18 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 lg:grid-cols-[1fr_minmax(0,32.5rem)_1fr]">
+        <WorkspaceLogo onClick={() => clearSearchQuery()} />
+        <div className="col-span-2 row-start-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:row-start-1">
           <SearchField
             label={notebookId ? 'Поиск по делам блокнота' : 'Поиск по блокнотам и делам'}
             placeholder={notebookId ? 'Поиск дел в этом блокноте' : 'Найти дело или блокнот'}
             value={query}
             onChange={setQuery}
           />
-        }
-        actions={
-          <>
-            <Button
-              size="icon"
-              variant="secondary"
-              aria-label="Настройки оформления"
-              title="Настройки оформления"
-              onClick={() => setSettingsOpen(true)}
-            >
-              <Settings2 size={18} aria-hidden />
-            </Button>
-            <NewNotebookButton />
-          </>
-        }
-      />
-      {settingsOpen && <PreferencesDialog onClose={() => setSettingsOpen(false)} />}
-    </>
+        </div>
+        <WorkspaceHeaderActions />
+      </div>
+    </header>
   )
 }

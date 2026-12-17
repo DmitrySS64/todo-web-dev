@@ -1,13 +1,14 @@
 import { ArrowDownWideNarrow, NotebookPen } from 'lucide-react'
+import { useMemo } from 'react'
+import { NotebookCard } from '@/entities/notebook'
 import { NewNotebookButton } from '@/features/notebook-editor'
 import { clearSearchQuery, useSearchQuery } from '@/features/search'
 import { setNotebookSortMode, sortNotebooks } from '@/features/sort-items'
 import { notebookPath } from '@/shared/lib'
 import { useWorkspace, type NotebookSortMode } from '@/shared/model/workspace'
-import { EmptyState, NotebookCard, Select } from '@/shared/ui'
-import { notebookCardProps } from '../lib/notebookCardProps'
-import { DeadlineOverview } from './DeadlineOverview'
-import { WorkspaceSearchResults } from './WorkspaceSearchResults'
+import { EmptyState, Select } from '@/shared/ui'
+import { DeadlineOverview } from '@/widgets/deadline-overview'
+import { WorkspaceSearchResults } from '@/widgets/workspace-search-results'
 
 const notebookSortOptions: { value: NotebookSortMode; label: string }[] = [
   { value: 'updated', label: 'По последнему изменению' },
@@ -18,7 +19,7 @@ export function NotebooksPage() {
   const notebooks = useWorkspace((workspace) => workspace.notebooks)
   const mode = useWorkspace((workspace) => workspace.notebookSortMode)
   const query = useSearchQuery().trim()
-  const ordered = sortNotebooks(notebooks, mode)
+  const ordered = useMemo(() => sortNotebooks(notebooks, mode), [notebooks, mode])
 
   if (query) {
     return (
@@ -75,7 +76,7 @@ export function NotebooksPage() {
           <ul aria-label="Список блокнотов" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ordered.map((notebook) => (
               <li key={notebook.id}>
-                <NotebookCard to={notebookPath(notebook.id)} {...notebookCardProps(notebook)} />
+                <NotebookCard to={notebookPath(notebook.id)} notebook={notebook} />
               </li>
             ))}
           </ul>

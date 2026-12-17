@@ -1,5 +1,5 @@
 import { ArrowDownWideNarrow, ArrowLeft, ListChecks, Pencil, Search, Trash2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { deleteNotebook, type Notebook } from '@/entities/notebook'
 import { clearCompletedTasks } from '@/entities/task'
@@ -8,16 +8,9 @@ import { clearSearchQuery, searchTasks } from '@/features/search'
 import { setSortMode, sortTasks } from '@/features/sort-items'
 import { TaskForm } from '@/features/task-editor'
 import { taskAnchorId } from '@/shared/lib'
+import { LinkButton } from '@/shared/routing'
 import { priorityLabels, useWorkspace, type SortMode } from '@/shared/model/workspace'
-import {
-  Button,
-  ConfirmDialog,
-  DateStamp,
-  EmptyState,
-  LinkButton,
-  PriorityLabel,
-  Select,
-} from '@/shared/ui'
+import { Button, ConfirmDialog, DateStamp, EmptyState, PriorityLabel, Select } from '@/shared/ui'
 import { TaskRow } from './TaskRow'
 
 const sortOptions: { value: SortMode; label: string }[] = [
@@ -45,10 +38,15 @@ export function NotebookDetail({
   const [dialog, setDialog] = useState<'edit' | 'delete' | 'clear' | null>(null)
   const sortMode = useWorkspace((workspace) => workspace.sortMode)
   const navigate = useNavigate()
-  const tasks = sortTasks(searchTasks(notebook.tasks, query), sortMode)
-  const active = tasks.filter((task) => !task.completed)
-  const completed = tasks.filter((task) => task.completed)
-  const hasCompleted = notebook.tasks.some((task) => task.completed)
+  const { tasks: allTasks } = notebook
+  const { active, completed, hasCompleted } = useMemo(() => {
+    const tasks = sortTasks(searchTasks(allTasks, query), sortMode)
+    return {
+      active: tasks.filter((task) => !task.completed),
+      completed: tasks.filter((task) => task.completed),
+      hasCompleted: allTasks.some((task) => task.completed),
+    }
+  }, [allTasks, query, sortMode])
   const closeDialog = () => setDialog(null)
 
   useEffect(() => {

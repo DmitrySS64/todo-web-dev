@@ -1,7 +1,5 @@
 import { Pencil, Trash2 } from 'lucide-react'
-import { Button } from '../button'
-import { Checkbox } from '../checkbox'
-import { PriorityLabel, type PriorityTone } from '../priority-label'
+import { Button, PriorityLabel, Checkbox, type PriorityTone } from '@/shared/ui'
 import { TaskDetails, type TaskDetailsProps } from './TaskDetails'
 
 type Props = TaskDetailsProps & {

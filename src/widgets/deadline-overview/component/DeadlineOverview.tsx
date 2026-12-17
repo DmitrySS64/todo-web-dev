@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react'
-import { getDeadlineGroups, type DeadlineTask } from '@/entities/task'
+import { useEffect, useMemo, useState } from 'react'
+import {
+  DeadlineList,
+  getDeadlineGroups,
+  type DeadlineRow,
+  type DeadlineTask,
+} from '@/entities/task'
 import { notebookPath } from '@/shared/lib'
 import type { Notebook } from '@/shared/model/workspace'
-import { DeadlineList, type DeadlineRow } from '@/shared/ui'
 
 function toDeadlineRow({ notebook, task }: DeadlineTask): DeadlineRow {
   return {
@@ -16,7 +20,10 @@ function toDeadlineRow({ notebook, task }: DeadlineTask): DeadlineRow {
 
 export function DeadlineOverview({ notebooks }: { notebooks: Notebook[] }) {
   const [now, setNow] = useState(Date.now)
-  const { label, upcoming, overdue } = getDeadlineGroups(notebooks, now)
+  const { label, upcoming, overdue } = useMemo(
+    () => getDeadlineGroups(notebooks, now),
+    [notebooks, now],
+  )
 
   useEffect(() => {
     const refresh = () => setNow(Date.now())

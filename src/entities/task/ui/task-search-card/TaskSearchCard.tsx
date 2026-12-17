@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check, CircleCheck, ListTodo } from 'lucide-react'
-import { Button, LinkButton } from '../button'
+import { LinkButton } from '@/shared/routing'
+import { Button } from '@/shared/ui'
 import { TaskDetails, type TaskDetailsProps } from '../task-card'
 
 type Props = TaskDetailsProps & {

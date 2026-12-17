@@ -1,17 +1,17 @@
 import { CircleCheck, SearchX } from 'lucide-react'
-import { useState } from 'react'
-import { setTaskCompleted } from '@/entities/task'
+import { useMemo, useState } from 'react'
+import { NotebookCard } from '@/entities/notebook'
+import { setTaskCompleted, TaskSearchCard } from '@/entities/task'
 import { searchWorkspace, type LocatedTask } from '@/features/search'
 import { notebookPath } from '@/shared/lib'
 import { priorityLabels, type Notebook } from '@/shared/model/workspace'
-import { Button, EmptyState, NotebookCard, TaskSearchCard } from '@/shared/ui'
-import { notebookCardProps } from '../lib/notebookCardProps'
+import { Button, EmptyState } from '@/shared/ui'
 
 type Props = { notebooks: Notebook[]; query: string; onClearSearch: () => void }
 
 export function WorkspaceSearchResults({ notebooks, query, onClearSearch }: Props) {
   const [lastCompleted, setLastCompleted] = useState<{ notebookId: string; taskId: string }>()
-  const results = searchWorkspace(notebooks, query)
+  const results = useMemo(() => searchWorkspace(notebooks, query), [notebooks, query])
   const totalTasks = results.active.length + results.completed.length
   const canUndo =
     lastCompleted &&
@@ -73,7 +73,7 @@ export function WorkspaceSearchResults({ notebooks, query, onClearSearch }: Prop
                 <NotebookCard
                   compact
                   to={notebookPath(notebook.id, undefined, true)}
-                  {...notebookCardProps(notebook)}
+                  notebook={notebook}
                 />
               </li>
             ))}

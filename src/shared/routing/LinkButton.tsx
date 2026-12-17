@@ -1,6 +1,6 @@
 import type { VariantProps } from 'class-variance-authority'
 import { Link, type LinkProps } from 'react-router-dom'
-import { buttonVariants } from './buttonVariants'
+import { buttonVariants } from '@/shared/ui/button'
 
 type Props = LinkProps & VariantProps<typeof buttonVariants>
 

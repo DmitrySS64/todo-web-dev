@@ -4,14 +4,18 @@ import { updateWorkspace, type Notebook } from '@/shared/model/workspace'
 export type NotebookFormValues = Pick<Notebook, 'title' | 'priority'>
 
 export function updateNotebookById(id: string, update: (notebook: Notebook) => Notebook) {
-  updateWorkspace((workspace) => ({
-    ...workspace,
-    notebooks: workspace.notebooks.map((notebook) => {
-      if (notebook.id !== id) return notebook
-      const updated = update(notebook)
-      return updated === notebook ? notebook : { ...updated, updatedAt: Date.now() }
-    }),
-  }))
+  updateWorkspace((workspace) => {
+    const index = workspace.notebooks.findIndex((notebook) => notebook.id === id)
+    if (index === -1) return workspace
+
+    const notebook = workspace.notebooks[index]
+    const updated = update(notebook)
+    if (updated === notebook) return workspace
+
+    const notebooks = [...workspace.notebooks]
+    notebooks[index] = { ...updated, updatedAt: Date.now() }
+    return { ...workspace, notebooks }
+  })
 }
 
 export function createNotebook(values: NotebookFormValues) {

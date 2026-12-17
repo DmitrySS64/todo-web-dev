@@ -1,6 +1,6 @@
 import { Store, useStore } from '@tanstack/react-store'
 import type { Workspace } from './schema'
-import { readWorkspace, saveWorkspace } from './storage'
+import { readChangedWorkspace, readWorkspace, saveWorkspace } from './storage'
 
 export const store = new Store(readWorkspace())
 
@@ -15,7 +15,8 @@ export function useStorageStatus() {
 export function refreshWorkspaceFromStorage() {
   store.setState((current) => {
     if (current.storageStatus === 'unsaved') return current
-    const latest = readWorkspace()
+    const latest = readChangedWorkspace()
+    if (!latest) return current
     return latest.storageStatus === 'ready'
       ? latest
       : { ...current, storageStatus: latest.storageStatus }
@@ -24,11 +25,17 @@ export function refreshWorkspaceFromStorage() {
 
 export function updateWorkspace(update: (workspace: Workspace) => Workspace) {
   store.setState((current) => {
-    const latest = current.storageStatus === 'ready' ? readWorkspace() : current
-    const base = latest.storageStatus === 'ready' ? latest.workspace : current.workspace
+    // The storage event from another tab may still be queued when this action starts.
+    const latest = current.storageStatus === 'ready' ? readChangedWorkspace() : undefined
+    const base = latest?.storageStatus === 'ready' ? latest.workspace : current.workspace
+    const status = latest?.storageStatus ?? current.storageStatus
     const workspace = update(base)
-    const storageStatus =
-      latest.storageStatus === 'unreadable' ? 'unreadable' : saveWorkspace(workspace)
+    if (workspace === base && status !== 'unsaved') {
+      return workspace === current.workspace && status === current.storageStatus
+        ? current
+        : { workspace, storageStatus: status }
+    }
+    const storageStatus = status === 'unreadable' ? 'unreadable' : saveWorkspace(workspace)
     return { workspace, storageStatus }
   })
 }

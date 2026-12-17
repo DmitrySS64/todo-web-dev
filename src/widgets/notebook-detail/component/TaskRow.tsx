@@ -1,13 +1,13 @@
-import { useState } from 'react'
-import { deleteTask, editTask, setTaskCompleted, type Task } from '@/entities/task'
+import { memo, useState } from 'react'
+import { deleteTask, editTask, setTaskCompleted, TaskCard, type Task } from '@/entities/task'
 import { TaskForm } from '@/features/task-editor'
 import { taskAnchorId } from '@/shared/lib'
 import { priorityLabels } from '@/shared/model/workspace'
-import { ConfirmDialog, Modal, TaskCard } from '@/shared/ui'
+import { ConfirmDialog, Modal } from '@/shared/ui'
 
 type Props = { notebookId: string; task: Task; highlighted: boolean }
 
-export function TaskRow({ notebookId, task, highlighted }: Props) {
+export const TaskRow = memo(function TaskRow({ notebookId, task, highlighted }: Props) {
   const [dialog, setDialog] = useState<'edit' | 'delete' | null>(null)
 
   return (
@@ -47,4 +47,4 @@ export function TaskRow({ notebookId, task, highlighted }: Props) {
       )}
     </li>
   )
-}
+})

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { DateStamp } from '../date-stamp'
+import { DateStamp } from '@/shared/ui'
 
 export type TaskDetailsProps = {
   text: string

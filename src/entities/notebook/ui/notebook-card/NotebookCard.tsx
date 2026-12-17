@@ -1,31 +1,20 @@
 import { ArrowUpRight, NotebookText } from 'lucide-react'
+import { memo } from 'react'
 import { Link, type To } from 'react-router-dom'
-import { buttonVariants } from '../button'
-import { DateStamp } from '../date-stamp'
-import { PriorityLabel, type PriorityTone } from '../priority-label'
+import type { Notebook } from '@/shared/model/workspace'
+import { buttonVariants, DateStamp, PriorityLabel } from '@/shared/ui'
+import { notebookCardProps } from '../../lib/notebookCardProps'
 import { card, cardIcon } from './cardVariants'
 
 type Props = {
   to: To
-  title: string
-  updatedAt: number
-  priority: PriorityTone
-  priorityLabel: string
-  active: number
-  completed: number
+  notebook: Notebook
   compact?: boolean
 }
 
-export function NotebookCard({
-  to,
-  title,
-  updatedAt,
-  priority,
-  priorityLabel,
-  active,
-  completed,
-  compact,
-}: Props) {
+export const NotebookCard = memo(function NotebookCard({ to, notebook, compact }: Props) {
+  const { title, updatedAt, priority, priorityLabel, active, completed } =
+    notebookCardProps(notebook)
   const date = <DateStamp timestamp={updatedAt} label="Изменён" />
   const icon = (
     <span className={cardIcon({ priority: compact ? 'neutral' : priority })}>
@@ -70,4 +59,4 @@ export function NotebookCard({
       </div>
     </Link>
   )
-}
+})

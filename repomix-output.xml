@@ -1,0 +1,2928 @@
+This file is a merged representation of a subset of the codebase, containing specifically included files, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: src/**, package.json, tsconfig.json
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+src/
+  app/
+    component/
+      AppLayout.tsx
+    providers/
+      StorageSyncProvider.tsx
+    router.tsx
+    styles.css
+  entities/
+    notebook/
+      @x/
+        task.ts
+      lib/
+        notebookCardProps.ts
+      model/
+        actions.ts
+      ui/
+        notebook-card/
+          cardVariants.ts
+          index.ts
+          NotebookCard.tsx
+      index.ts
+    task/
+      model/
+        actions.ts
+        deadlines.ts
+        formSchema.ts
+      ui/
+        deadline-list/
+          row/
+            DeadlineItem.tsx
+            index.ts
+          DeadlineList.tsx
+          index.ts
+        task-card/
+          index.ts
+          TaskCard.tsx
+          TaskDetails.tsx
+        task-search-card/
+          index.ts
+          TaskSearchCard.tsx
+      index.ts
+  features/
+    notebook-editor/
+      component/
+        NewNotebookButton.tsx
+        NotebookEditor.tsx
+      index.ts
+    preferences/
+      component/
+        PreferencesDialog.tsx
+      model/
+        actions.ts
+      index.ts
+    search/
+      model/
+        search.store.ts
+        selectors.ts
+      index.ts
+    sort-items/
+      model/
+        actions.ts
+        selectors.ts
+      index.ts
+    task-editor/
+      component/
+        TaskForm.tsx
+      index.ts
+  pages/
+    notebook/
+      component/
+        NotebookPage.tsx
+      index.ts
+    notebooks/
+      component/
+        NotebooksPage.tsx
+      index.ts
+  shared/
+    lib/
+      date.ts
+      id.ts
+      index.ts
+      notebookPath.ts
+    model/
+      workspace/
+        index.ts
+        preferences.ts
+        priority.ts
+        schema.ts
+        storage.ts
+        store.ts
+    routing/
+      index.ts
+      LinkButton.tsx
+    ui/
+      button/
+        Button.tsx
+        buttonVariants.ts
+        index.ts
+      checkbox/
+        Checkbox.tsx
+        index.ts
+      confirm-dialog/
+        ConfirmDialog.tsx
+        index.ts
+      date-stamp/
+        DateStamp.tsx
+        index.ts
+      empty-state/
+        EmptyState.tsx
+        index.ts
+      field/
+        Field.tsx
+        fieldClass.ts
+        index.ts
+        Input.tsx
+        Select.tsx
+      floating-label/
+        FloatingLabel.tsx
+        index.ts
+      modal/
+        index.ts
+        Modal.tsx
+      priority-field/
+        index.ts
+        PriorityChoice.tsx
+        priorityChoiceVariants.ts
+        PriorityField.tsx
+      priority-label/
+        index.ts
+        PriorityLabel.tsx
+      search-field/
+        index.ts
+        SearchField.tsx
+      index.ts
+  widgets/
+    deadline-overview/
+      component/
+        DeadlineOverview.tsx
+      index.ts
+    notebook-detail/
+      component/
+        NotebookDetail.tsx
+        TaskRow.tsx
+      index.ts
+    workspace-header/
+      component/
+        actions/
+          index.ts
+          WorkspaceHeaderActions.tsx
+        logo/
+          index.ts
+          WorkspaceLogo.tsx
+        WorkspaceHeader.tsx
+      index.ts
+    workspace-search-results/
+      component/
+        WorkspaceSearchResults.tsx
+      index.ts
+  main.tsx
+package.json
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/entities/notebook/lib/notebookCardProps.ts">
+import { priorityLabels, type Notebook } from '@/shared/model/workspace'
+
+export function notebookCardProps(notebook: Notebook) {
+  const completed = notebook.tasks.filter((task) => task.completed).length
+  return {
+    title: notebook.title,
+    updatedAt: notebook.updatedAt,
+    priority: notebook.priority,
+    priorityLabel: priorityLabels[notebook.priority],
+    completed,
+    active: notebook.tasks.length - completed,
+  }
+}
+</file>
+
+<file path="src/entities/notebook/ui/notebook-card/cardVariants.ts">
+import { cva } from 'class-variance-authority'
+
+export const cardIcon = cva('grid size-10 shrink-0 place-items-center rounded-xl', {
+  variants: {
+    priority: {
+      low: 'bg-emerald-100 text-emerald-900',
+      medium: 'bg-amber-100 text-amber-900',
+      high: 'bg-rose-100 text-rose-900',
+      neutral: 'bg-blue-100 text-blue-800',
+    },
+  },
+})
+
+export const card = cva(
+  'group flex h-full min-h-49 flex-col gap-4 rounded-2xl border border-slate-200 border-t-4 bg-white p-4 transition-shadow hover:shadow-md motion-safe:animate-[enter_230ms_ease-out_both]',
+  {
+    variants: {
+      priority: {
+        low: 'border-t-emerald-600',
+        medium: 'border-t-amber-500',
+        high: 'border-t-rose-500',
+      },
+    },
+  },
+)
+</file>
+
+<file path="src/entities/notebook/ui/notebook-card/index.ts">
+export { NotebookCard } from './NotebookCard'
+</file>
+
+<file path="src/entities/notebook/ui/notebook-card/NotebookCard.tsx">
+import { ArrowUpRight, NotebookText } from 'lucide-react'
+import { memo } from 'react'
+import { Link, type To } from 'react-router-dom'
+import type { Notebook } from '@/shared/model/workspace'
+import { buttonVariants, DateStamp, PriorityLabel } from '@/shared/ui'
+import { notebookCardProps } from '../../lib/notebookCardProps'
+import { card, cardIcon } from './cardVariants'
+
+type Props = {
+  to: To
+  notebook: Notebook
+  compact?: boolean
+}
+
+export const NotebookCard = memo(function NotebookCard({ to, notebook, compact }: Props) {
+  const { title, updatedAt, priority, priorityLabel, active, completed } = notebookCardProps(notebook)
+  const date = <DateStamp timestamp={updatedAt} label="Изменён" />
+  const icon = (
+    <span className={cardIcon({ priority: compact ? 'neutral' : priority })}>
+      <NotebookText size={20} aria-hidden />
+    </span>
+  )
+
+  if (compact) {
+    return (
+      <Link
+        to={to}
+        aria-label={'Открыть блокнот «' + title + '»'}
+        className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 hover:border-blue-300"
+      >
+        {icon}
+        <div className="min-w-0 flex-1">
+          <h3 className="wrap-anywhere font-bold">{title}</h3>
+          {date}
+        </div>
+        <span className={buttonVariants({ variant: 'secondary' })}>
+          Открыть блокнот <ArrowUpRight size={16} aria-hidden />
+        </span>
+      </Link>
+    )
+  }
+
+  return (
+    <Link to={to} className={card({ priority })} aria-label={'Открыть блокнот «' + title + '»'}>
+      <div className="flex items-center justify-between gap-3">
+        {icon}
+        <ArrowUpRight size={18} className="text-slate-600 group-hover:text-blue-800" aria-hidden />
+      </div>
+      <div>
+        <h3 className="mb-1 wrap-anywhere text-xl font-bold tracking-tight">{title}</h3>
+        {date}
+      </div>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="text-stone-600">
+          {active} открыто · {completed} завершено
+        </span>
+        <PriorityLabel priority={priority}>{priorityLabel}</PriorityLabel>
+      </div>
+    </Link>
+  )
+})
+</file>
+
+<file path="src/entities/task/ui/deadline-list/row/DeadlineItem.tsx">
+import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { formatDateTime } from '@/shared/lib'
+
+export type DeadlineRow = {
+  key: string
+  title: string
+  notebookTitle: string
+  to: string
+  deadlineAt: number
+}
+
+export function DeadlineItem({ entry, overdue }: { entry: DeadlineRow; overdue: boolean }) {
+  const { title, notebookTitle, to, deadlineAt } = entry
+  return (
+    <li>
+      <Link
+        to={to}
+        className="flex min-h-13 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg px-1.5 py-2 hover:bg-slate-50"
+      >
+        <div className="min-w-0">
+          <p className="wrap-anywhere text-sm font-semibold">{title}</p>
+          <p className="wrap-anywhere text-xs text-stone-600">{notebookTitle}</p>
+        </div>
+        <span
+          className={
+            'flex items-center gap-2 text-xs font-semibold ' +
+            (overdue ? 'text-red-700' : 'text-blue-800')
+          }
+        >
+          <time dateTime={new Date(deadlineAt).toISOString()}>{formatDateTime(deadlineAt)}</time>
+          <ArrowUpRight size={15} aria-hidden />
+        </span>
+      </Link>
+    </li>
+  )
+}
+</file>
+
+<file path="src/entities/task/ui/deadline-list/row/index.ts">
+export { DeadlineItem, type DeadlineRow } from './DeadlineItem'
+</file>
+
+<file path="src/entities/task/ui/deadline-list/DeadlineList.tsx">
+import { CalendarDays, Clock3 } from 'lucide-react'
+import { useId } from 'react'
+import { DeadlineItem, type DeadlineRow } from './row'
+
+type Props = { overdue?: boolean; rows: DeadlineRow[] }
+
+export function DeadlineList({ overdue = false, rows }: Props) {
+  const headingId = useId()
+  const Icon = overdue ? Clock3 : CalendarDays
+  const title = overdue ? 'Просроченные' : 'На этой неделе'
+  return (
+    <section
+      aria-labelledby={headingId}
+      className={
+        'min-w-0 rounded-2xl border bg-white p-3 ' +
+        (overdue ? 'border-rose-200' : 'border-slate-200')
+      }
+    >
+      <h2
+        id={headingId}
+        className={
+          'mb-1 flex items-center gap-2 px-1.5 font-bold ' +
+          (overdue ? 'text-red-700' : 'text-slate-900')
+        }
+      >
+        <Icon size={18} className={overdue ? 'shrink-0' : 'shrink-0 text-blue-700'} aria-hidden />
+        {title} · {rows.length}
+      </h2>
+      {rows.length ? (
+        <ul className="divide-y divide-slate-200">
+          {rows.map((entry) => (
+            <DeadlineItem key={entry.key} entry={entry} overdue={overdue} />
+          ))}
+        </ul>
+      ) : (
+        <p className="px-1.5 py-2 text-sm text-stone-600">
+          {overdue ? 'Просроченных дел нет' : 'До конца недели дел со сроком нет'}
+        </p>
+      )}
+    </section>
+  )
+}
+</file>
+
+<file path="src/entities/task/ui/deadline-list/index.ts">
+export { DeadlineList } from './DeadlineList'
+export type { DeadlineRow } from './row'
+</file>
+
+<file path="src/entities/task/ui/task-card/index.ts">
+export { TaskCard } from './TaskCard'
+export { TaskDetails, type TaskDetailsProps } from './TaskDetails'
+</file>
+
+<file path="src/entities/task/ui/task-card/TaskCard.tsx">
+import { Pencil, Trash2 } from 'lucide-react'
+import { Button, PriorityLabel, type PriorityTone } from '@/shared/ui'
+import { Checkbox } from '@/shared/ui/checkbox'
+import { TaskDetails, type TaskDetailsProps } from './TaskDetails'
+
+type Props = TaskDetailsProps & {
+  anchorId: string
+  highlighted: boolean
+  priority: PriorityTone
+  priorityLabel: string
+  onComplete: (completed: boolean) => void
+  onEdit: () => void
+  onDelete: () => void
+}
+
+export function TaskCard({
+  anchorId,
+  highlighted,
+  priority,
+  priorityLabel,
+  onComplete,
+  onEdit,
+  onDelete,
+  ...details
+}: Props) {
+  return (
+    <div
+      id={anchorId}
+      role={highlighted ? 'group' : undefined}
+      tabIndex={highlighted ? -1 : undefined}
+      aria-label={highlighted ? 'Найденное дело: ' + details.text : undefined}
+      className={
+        'grid min-h-15 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-xl border p-2.5 motion-safe:animate-[enter_200ms_ease-out_both] xl:grid-cols-[auto_minmax(0,1fr)_auto] ' +
+        (highlighted ? 'border-blue-700 bg-blue-50' : 'border-slate-200 bg-white')
+      }
+    >
+      <Checkbox
+        checked={details.completed}
+        aria-label={'Выполнено: ' + details.text}
+        onChange={(event) => onComplete(event.target.checked)}
+      />
+      <div className="min-w-0">
+        {highlighted && <p className="text-xs font-semibold text-blue-800">Найденное дело</p>}
+        <TaskDetails {...details} />
+      </div>
+      <div className="col-start-2 flex flex-wrap items-center justify-end gap-1 xl:col-start-3">
+        {!details.completed && <PriorityLabel priority={priority}>{priorityLabel}</PriorityLabel>}
+        <Button
+          size="icon"
+          variant="secondary"
+          aria-label={'Редактировать дело: ' + details.text}
+          title="Редактировать дело"
+          onClick={onEdit}
+        >
+          <Pencil size={16} aria-hidden />
+        </Button>
+        <Button
+          size="icon"
+          variant="secondary"
+          aria-label={'Удалить дело: ' + details.text}
+          title="Удалить дело"
+          onClick={onDelete}
+        >
+          <Trash2 size={16} aria-hidden />
+        </Button>
+      </div>
+    </div>
+  )
+}
+</file>
+
+<file path="src/entities/task/ui/task-card/TaskDetails.tsx">
+import type { ReactNode } from 'react'
+import { DateStamp } from '@/shared/ui'
+
+export type TaskDetailsProps = {
+  text: string
+  createdAt: number
+  deadlineAt?: number
+  completed: boolean
+}
+
+export function TaskDetails({
+  text,
+  createdAt,
+  deadlineAt,
+  completed,
+  children,
+}: TaskDetailsProps & { children?: ReactNode }) {
+  return (
+    <div className="min-w-0 space-y-0.5">
+      <p
+        data-task-text
+        className={
+          'wrap-anywhere text-sm font-semibold ' +
+          (completed ? 'text-stone-700 line-through' : 'text-slate-900')
+        }
+      >
+        {text}
+      </p>
+      {children}
+      <div className="flex flex-wrap gap-x-3 gap-y-1">
+        <DateStamp timestamp={createdAt} label="Создано" />
+        {deadlineAt !== undefined && (
+          <DateStamp timestamp={deadlineAt} label="Дедлайн" kind="deadline" />
+        )}
+      </div>
+    </div>
+  )
+}
+</file>
+
+<file path="src/entities/task/ui/task-search-card/index.ts">
+export { TaskSearchCard } from './TaskSearchCard'
+</file>
+
+<file path="src/entities/task/ui/task-search-card/TaskSearchCard.tsx">
+import { ArrowUpRight, Check, CircleCheck, ListTodo } from 'lucide-react'
+import { LinkButton } from '@/shared/routing'
+import { Button } from '@/shared/ui'
+import { TaskDetails, type TaskDetailsProps } from '../task-card'
+
+type Props = TaskDetailsProps & {
+  notebookTitle: string
+  priorityLabel: string
+  to: string
+  onComplete?: () => void
+}
+
+export function TaskSearchCard({
+  notebookTitle,
+  priorityLabel,
+  to,
+  onComplete,
+  ...details
+}: Props) {
+  const Icon = details.completed ? CircleCheck : ListTodo
+  return (
+    <article
+      className={
+        'flex min-h-22 flex-wrap items-center gap-3 rounded-2xl border px-4 py-3 ' +
+        (details.completed ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white')
+      }
+    >
+      <Icon
+        className={'shrink-0 ' + (details.completed ? 'text-emerald-800' : 'text-slate-600')}
+        size={20}
+        aria-hidden
+      />
+      <div className="min-w-0 flex-1">
+        <TaskDetails {...details}>
+          <p className="wrap-anywhere text-xs text-stone-600">
+            {notebookTitle} · {details.completed ? 'Завершено' : priorityLabel + ' приоритет'}
+          </p>
+        </TaskDetails>
+      </div>
+      <div className="ml-auto flex flex-wrap justify-end gap-2">
+        {onComplete && (
+          <Button
+            variant="secondary"
+            onClick={onComplete}
+            aria-label={'Выполнить: ' + details.text}
+          >
+            <Check size={16} aria-hidden /> Выполнить
+          </Button>
+        )}
+        <LinkButton to={to} variant="secondary" aria-label={'В блокноте: ' + details.text}>
+          В блокноте <ArrowUpRight size={16} aria-hidden />
+        </LinkButton>
+      </div>
+    </article>
+  )
+}
+</file>
+
+<file path="src/shared/routing/index.ts">
+export { LinkButton } from './LinkButton'
+</file>
+
+<file path="src/shared/routing/LinkButton.tsx">
+import type { VariantProps } from 'class-variance-authority'
+import { Link, type LinkProps } from 'react-router-dom'
+import { buttonVariants } from '@/shared/ui/button'
+
+type Props = LinkProps & VariantProps<typeof buttonVariants>
+
+export function LinkButton({ variant, size, className, ...props }: Props) {
+  return <Link className={buttonVariants({ variant, size, className })} {...props} />
+}
+</file>
+
+<file path="src/widgets/deadline-overview/component/DeadlineOverview.tsx">
+import { useEffect, useMemo, useState } from 'react'
+import { DeadlineList, getDeadlineGroups, type DeadlineRow, type DeadlineTask } from '@/entities/task'
+import { notebookPath } from '@/shared/lib'
+import type { Notebook } from '@/shared/model/workspace'
+
+function toDeadlineRow({ notebook, task }: DeadlineTask): DeadlineRow {
+  return {
+    key: notebook.id + '/' + task.id,
+    title: task.text,
+    notebookTitle: notebook.title,
+    deadlineAt: task.deadlineAt,
+    to: notebookPath(notebook.id, task.id),
+  }
+}
+
+export function DeadlineOverview({ notebooks }: { notebooks: Notebook[] }) {
+  const [now, setNow] = useState(Date.now)
+  const { label, upcoming, overdue } = useMemo(() => getDeadlineGroups(notebooks, now), [notebooks, now])
+
+  useEffect(() => {
+    const refresh = () => setNow(Date.now())
+    const timer = window.setInterval(refresh, 30_000)
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [])
+
+  return (
+    <section aria-labelledby="deadline-heading" className="space-y-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="deadline-heading" className="text-2xl font-bold tracking-tight">
+          Дедлайны
+        </h2>
+        <p className="text-sm text-stone-600">{label}</p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        <DeadlineList overdue rows={overdue.map(toDeadlineRow)} />
+        <DeadlineList rows={upcoming.map(toDeadlineRow)} />
+      </div>
+    </section>
+  )
+}
+</file>
+
+<file path="src/widgets/deadline-overview/index.ts">
+export { DeadlineOverview } from './component/DeadlineOverview'
+</file>
+
+<file path="src/widgets/notebook-detail/component/NotebookDetail.tsx">
+import { ArrowDownWideNarrow, ArrowLeft, ListChecks, Pencil, Search, Trash2 } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { deleteNotebook, type Notebook } from '@/entities/notebook'
+import { clearCompletedTasks } from '@/entities/task'
+import { NotebookEditor } from '@/features/notebook-editor'
+import { clearSearchQuery, searchTasks } from '@/features/search'
+import { setSortMode, sortTasks } from '@/features/sort-items'
+import { TaskForm } from '@/features/task-editor'
+import { taskAnchorId } from '@/shared/lib'
+import { LinkButton } from '@/shared/routing'
+import { priorityLabels, useWorkspace, type SortMode } from '@/shared/model/workspace'
+import {
+  Button,
+  ConfirmDialog,
+  DateStamp,
+  EmptyState,
+  PriorityLabel,
+  Select,
+} from '@/shared/ui'
+import { TaskRow } from './TaskRow'
+
+const sortOptions: { value: SortMode; label: string }[] = [
+  { value: 'newest', label: 'Сначала новые' },
+  { value: 'oldest', label: 'Сначала старые' },
+  { value: 'priority', label: 'По приоритету' },
+  { value: 'name', label: 'По названию' },
+]
+
+type Props = {
+  notebook: Notebook
+  autoFocusTask: boolean
+  query: string
+  highlightedId: string | null
+  fromSearch: boolean
+}
+
+export function NotebookDetail({
+  notebook,
+  autoFocusTask,
+  query,
+  highlightedId,
+  fromSearch,
+}: Props) {
+  const [dialog, setDialog] = useState<'edit' | 'delete' | 'clear' | null>(null)
+  const sortMode = useWorkspace((workspace) => workspace.sortMode)
+  const navigate = useNavigate()
+  const { tasks: allTasks } = notebook
+  const { active, completed, hasCompleted } = useMemo(() => {
+    const tasks = sortTasks(searchTasks(allTasks, query), sortMode)
+    return {
+      active: tasks.filter((task) => !task.completed),
+      completed: tasks.filter((task) => task.completed),
+      hasCompleted: allTasks.some((task) => task.completed),
+    }
+  }, [allTasks, query, sortMode])
+  const closeDialog = () => setDialog(null)
+
+  useEffect(() => {
+    if (!highlightedId) return
+    const target = document.getElementById(taskAnchorId(highlightedId))
+    if (!target) return
+
+    target.focus({ preventScroll: true })
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'instant' : 'smooth' })
+  }, [highlightedId, notebook.id])
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-4">
+        <LinkButton
+          to="/"
+          variant="secondary"
+          onClick={fromSearch ? undefined : () => clearSearchQuery()}
+        >
+          <ArrowLeft size={17} aria-hidden /> {fromSearch ? 'К результатам поиска' : 'Все блокноты'}
+        </LinkButton>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h1 className="wrap-anywhere text-3xl font-bold tracking-tight sm:text-4xl">
+                {notebook.title}
+              </h1>
+              <PriorityLabel priority={notebook.priority}>
+                {priorityLabels[notebook.priority]} приоритет
+              </PriorityLabel>
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              <DateStamp timestamp={notebook.updatedAt} label="Изменён" />
+              <DateStamp timestamp={notebook.createdAt} label="Создан" />
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              size="icon"
+              variant="secondary"
+              title="Редактировать блокнот"
+              aria-label="Редактировать блокнот"
+              onClick={() => setDialog('edit')}
+            >
+              <Pencil size={17} aria-hidden />
+            </Button>
+            <Button
+              size="icon"
+              variant="secondary"
+              title="Удалить блокнот"
+              aria-label="Удалить блокнот"
+              onClick={() => setDialog('delete')}
+            >
+              <Trash2 size={17} aria-hidden />
+            </Button>
+          </div>
+        </div>
+      </header>
+      <div className="rounded-2xl border border-slate-200 bg-white p-3">
+        <TaskForm notebookId={notebook.id} autoFocus={autoFocusTask && !highlightedId} />
+      </div>
+      {query && (
+        <p
+          role="status"
+          className="flex items-start gap-2 rounded-xl bg-blue-50 p-3 text-sm text-blue-900"
+        >
+          <Search size={16} className="mt-0.5 shrink-0" aria-hidden />
+          <span className="wrap-anywhere">
+            Поиск в блокноте «{notebook.title}» · запрос «{query}»
+          </span>
+        </p>
+      )}
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
+        <section className="min-w-0 space-y-2.5" aria-labelledby="active-tasks">
+          <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
+            <h2 id="active-tasks" className="text-xl font-bold">
+              Активные · {active.length}
+            </h2>
+            {notebook.tasks.length > 0 && (
+              <div className="relative min-w-0 max-w-full">
+                <ArrowDownWideNarrow
+                  size={16}
+                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-700"
+                  aria-hidden
+                />
+                <Select
+                  aria-label="Сортировка дел"
+                  appearance="control"
+                  className="pl-9"
+                  value={sortMode}
+                  onChange={(event) => {
+                    const option = sortOptions.find(({ value }) => value === event.target.value)
+                    if (option) setSortMode(option.value)
+                  }}
+                >
+                  {sortOptions.map(({ value, label }) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            )}
+          </div>
+          {active.length ? (
+            <ul className="space-y-2" aria-label="Активные дела">
+              {active.map((task) => (
+                <TaskRow
+                  key={task.id}
+                  notebookId={notebook.id}
+                  task={task}
+                  highlighted={highlightedId === task.id}
+                />
+              ))}
+            </ul>
+          ) : (
+            <EmptyState
+              dashed
+              icon={<ListChecks size={22} aria-hidden />}
+              message={query ? 'Нет активных дел по запросу' : 'Активных дел пока нет'}
+            />
+          )}
+        </section>
+        <section className="min-w-0 space-y-2.5" aria-labelledby="completed-tasks">
+          <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
+            <h2 id="completed-tasks" className="text-xl font-bold">
+              Завершённые · {completed.length}
+            </h2>
+            <Button variant="secondary" disabled={!hasCompleted} onClick={() => setDialog('clear')}>
+              <Trash2 size={16} aria-hidden /> Очистить
+            </Button>
+          </div>
+          {completed.length ? (
+            <ul className="space-y-2" aria-label="Завершённые дела">
+              {completed.map((task) => (
+                <TaskRow
+                  key={task.id}
+                  notebookId={notebook.id}
+                  task={task}
+                  highlighted={highlightedId === task.id}
+                />
+              ))}
+            </ul>
+          ) : (
+            <EmptyState
+              dashed
+              icon={<ListChecks size={22} aria-hidden />}
+              message={
+                query && hasCompleted
+                  ? 'Нет завершённых дел по запросу'
+                  : 'Завершённых дел пока нет'
+              }
+            />
+          )}
+        </section>
+      </div>
+      {dialog === 'edit' && <NotebookEditor notebook={notebook} onClose={closeDialog} />}
+      {dialog === 'delete' && (
+        <ConfirmDialog
+          title="Удалить блокнот?"
+          description={'Блокнот «' + notebook.title + '» и все его дела будут удалены.'}
+          onClose={closeDialog}
+          onConfirm={() => {
+            deleteNotebook(notebook.id)
+            if (!fromSearch) clearSearchQuery()
+            navigate('/', { replace: true })
+          }}
+        />
+      )}
+      {dialog === 'clear' && (
+        <ConfirmDialog
+          title="Очистить завершённые дела?"
+          description={'Из блокнота «' + notebook.title + '» будут удалены все завершённые дела.'}
+          confirmLabel="Очистить"
+          onClose={closeDialog}
+          onConfirm={() => {
+            clearCompletedTasks(notebook.id)
+            closeDialog()
+          }}
+        />
+      )}
+    </div>
+  )
+}
+</file>
+
+<file path="src/widgets/notebook-detail/component/TaskRow.tsx">
+import { memo, useState } from 'react'
+import { deleteTask, editTask, setTaskCompleted, TaskCard, type Task } from '@/entities/task'
+import { TaskForm } from '@/features/task-editor'
+import { taskAnchorId } from '@/shared/lib'
+import { priorityLabels } from '@/shared/model/workspace'
+import { ConfirmDialog, Modal } from '@/shared/ui'
+
+type Props = { notebookId: string; task: Task; highlighted: boolean }
+
+export const TaskRow = memo(function TaskRow({ notebookId, task, highlighted }: Props) {
+  const [dialog, setDialog] = useState<'edit' | 'delete' | null>(null)
+
+  return (
+    <li>
+      <TaskCard
+        anchorId={taskAnchorId(task.id)}
+        highlighted={highlighted}
+        text={task.text}
+        createdAt={task.createdAt}
+        deadlineAt={task.deadlineAt}
+        completed={task.completed}
+        priority={task.priority}
+        priorityLabel={priorityLabels[task.priority]}
+        onComplete={(completed) => setTaskCompleted(notebookId, task.id, completed)}
+        onEdit={() => setDialog('edit')}
+        onDelete={() => setDialog('delete')}
+      />
+      {dialog === 'edit' && (
+        <Modal title="Редактировать дело" onClose={() => setDialog(null)}>
+          <TaskForm
+            task={task}
+            onCancel={() => setDialog(null)}
+            onSave={(values) => {
+              editTask(notebookId, task.id, values)
+              setDialog(null)
+            }}
+          />
+        </Modal>
+      )}
+      {dialog === 'delete' && (
+        <ConfirmDialog
+          title="Удалить дело?"
+          description={'Дело «' + task.text + '» будет удалено из блокнота.'}
+          onClose={() => setDialog(null)}
+          onConfirm={() => deleteTask(notebookId, task.id)}
+        />
+      )}
+    </li>
+  )
+})
+</file>
+
+<file path="src/widgets/notebook-detail/index.ts">
+export { NotebookDetail } from './component/NotebookDetail'
+</file>
+
+<file path="src/widgets/workspace-header/component/actions/index.ts">
+export { WorkspaceHeaderActions } from './WorkspaceHeaderActions'
+</file>
+
+<file path="src/widgets/workspace-header/component/actions/WorkspaceHeaderActions.tsx">
+import { Settings2 } from 'lucide-react'
+import { useState } from 'react'
+import { NewNotebookButton } from '@/features/notebook-editor'
+import { PreferencesDialog } from '@/features/preferences'
+import { Button } from '@/shared/ui'
+
+export function WorkspaceHeaderActions() {
+  const [settingsOpen, setSettingsOpen] = useState(false)
+
+  return (
+    <div className="col-start-2 row-start-1 flex items-center justify-self-end gap-2 lg:col-start-3">
+      <Button
+        size="icon"
+        variant="secondary"
+        aria-label="Настройки оформления"
+        title="Настройки оформления"
+        onClick={() => setSettingsOpen(true)}
+      >
+        <Settings2 size={18} aria-hidden />
+      </Button>
+      <NewNotebookButton />
+      {settingsOpen && <PreferencesDialog onClose={() => setSettingsOpen(false)} />}
+    </div>
+  )
+}
+</file>
+
+<file path="src/widgets/workspace-header/component/logo/index.ts">
+export { WorkspaceLogo } from './WorkspaceLogo'
+</file>
+
+<file path="src/widgets/workspace-header/component/logo/WorkspaceLogo.tsx">
+import { ListTodo } from 'lucide-react'
+import { Link } from 'react-router-dom'
+
+export function WorkspaceLogo({ onClick }: { onClick: () => void }) {
+  return (
+    <Link
+      to="/"
+      onClick={(event) => {
+        if (!event.metaKey && !event.altKey && !event.ctrlKey && !event.shiftKey) onClick()
+      }}
+      className="inline-flex min-w-0 items-center gap-2.5 justify-self-start rounded-lg text-base font-bold tracking-tight text-slate-900"
+    >
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-700 text-white">
+        <ListTodo size={22} aria-hidden />
+      </span>
+      <span>Список дел</span>
+    </Link>
+  )
+}
+</file>
+
+<file path="src/widgets/workspace-search-results/component/WorkspaceSearchResults.tsx">
+import { CircleCheck, SearchX } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { NotebookCard } from '@/entities/notebook'
+import { setTaskCompleted, TaskSearchCard } from '@/entities/task'
+import { searchWorkspace, type LocatedTask } from '@/features/search'
+import { notebookPath } from '@/shared/lib'
+import { priorityLabels, type Notebook } from '@/shared/model/workspace'
+import { Button, EmptyState } from '@/shared/ui'
+
+type Props = { notebooks: Notebook[]; query: string; onClearSearch: () => void }
+
+export function WorkspaceSearchResults({ notebooks, query, onClearSearch }: Props) {
+  const [lastCompleted, setLastCompleted] = useState<{ notebookId: string; taskId: string }>()
+  const results = useMemo(() => searchWorkspace(notebooks, query), [notebooks, query])
+  const totalTasks = results.active.length + results.completed.length
+  const canUndo =
+    lastCompleted &&
+    results.completed.some(
+      ({ notebook, task }) =>
+        notebook.id === lastCompleted.notebookId && task.id === lastCompleted.taskId,
+    )
+  const groups = [
+    { id: 'matching-active', title: 'Активные дела', tasks: results.active },
+    { id: 'matching-completed', title: 'Завершённые дела', tasks: results.completed },
+  ]
+
+  function complete({ notebook, task }: LocatedTask) {
+    setTaskCompleted(notebook.id, task.id, true)
+    setLastCompleted({ notebookId: notebook.id, taskId: task.id })
+  }
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Результаты поиска</h1>
+        {Boolean(results.notebooks.length || totalTasks) && (
+          <p aria-live="polite" className="text-sm text-stone-600">
+            Блокноты: {results.notebooks.length} · Дела: {totalTasks}
+          </p>
+        )}
+      </header>
+      {canUndo && lastCompleted && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-sm text-emerald-900">
+          <div className="flex items-center gap-2 px-2" role="status">
+            <CircleCheck size={18} aria-hidden /> Дело отмечено выполненным
+          </div>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setTaskCompleted(lastCompleted.notebookId, lastCompleted.taskId, false)
+              setLastCompleted(undefined)
+            }}
+          >
+            Отменить
+          </Button>
+        </div>
+      )}
+      {!results.notebooks.length && !totalTasks && (
+        <EmptyState icon={<SearchX size={25} aria-hidden />} message="Ничего не найдено">
+          <Button variant="secondary" onClick={onClearSearch}>
+            Очистить запрос
+          </Button>
+        </EmptyState>
+      )}
+      {results.notebooks.length > 0 && (
+        <section aria-labelledby="matching-notebooks" className="space-y-3">
+          <h2 id="matching-notebooks" className="text-xl font-bold">
+            Блокноты · {results.notebooks.length}
+          </h2>
+          <ul className="space-y-3">
+            {results.notebooks.map((notebook) => (
+              <li key={notebook.id}>
+                <NotebookCard
+                  compact
+                  to={notebookPath(notebook.id, undefined, true)}
+                  notebook={notebook}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {groups
+        .filter(({ tasks }) => tasks.length > 0)
+        .map(({ id, title, tasks }) => (
+          <section key={id} aria-labelledby={id} className="space-y-3">
+            <h2 id={id} className="text-xl font-bold">
+              {title} · {tasks.length}
+            </h2>
+            <ul className="space-y-3">
+              {tasks.map(({ notebook, task }) => (
+                <li key={notebook.id + '/' + task.id}>
+                  <TaskSearchCard
+                    notebookTitle={notebook.title}
+                    text={task.text}
+                    createdAt={task.createdAt}
+                    deadlineAt={task.deadlineAt}
+                    completed={task.completed}
+                    priorityLabel={priorityLabels[task.priority]}
+                    to={notebookPath(notebook.id, task.id, true)}
+                    onComplete={task.completed ? undefined : () => complete({ notebook, task })}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+    </div>
+  )
+}
+</file>
+
+<file path="src/widgets/workspace-search-results/index.ts">
+export { WorkspaceSearchResults } from './component/WorkspaceSearchResults'
+</file>
+
+<file path="src/app/component/AppLayout.tsx">
+import { useLayoutEffect } from 'react'
+import { Outlet } from 'react-router-dom'
+import { useStorageStatus, useWorkspace } from '@/shared/model/workspace'
+import { WorkspaceHeader } from '@/widgets/workspace-header'
+
+export function AppLayout() {
+  const { font, fontSize } = useWorkspace((workspace) => workspace.preferences)
+  const storageStatus = useStorageStatus()
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.font = font
+    document.documentElement.style.setProperty('--reading-size', (fontSize / 16) * 100 + '%')
+  }, [font, fontSize])
+
+  return (
+    <>
+      <WorkspaceHeader />
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
+        {storageStatus !== 'ready' && (
+          <p
+            role="status"
+            className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+          >
+            {storageStatus === 'unreadable'
+              ? 'Не удалось прочитать данные браузера. Изменения в этой вкладке сохраняются только до её закрытия или обновления.'
+              : 'Не удалось сохранить изменения в браузере. Проверьте доступность локального хранилища.'}
+          </p>
+        )}
+        <Outlet />
+      </main>
+    </>
+  )
+}
+</file>
+
+<file path="src/app/providers/StorageSyncProvider.tsx">
+import { useEffect, type PropsWithChildren } from 'react'
+import { refreshWorkspaceFromStorage, workspaceStorageKey } from '@/shared/model/workspace'
+
+export function StorageSyncProvider({ children }: PropsWithChildren) {
+  useEffect(() => {
+    let storage: Storage
+    try {
+      storage = window.localStorage
+    } catch {
+      return
+    }
+
+    function onStorage(event: StorageEvent) {
+      if (
+        event.storageArea === storage &&
+        (event.key === workspaceStorageKey || event.key === null)
+      ) {
+        refreshWorkspaceFromStorage()
+      }
+    }
+
+    window.addEventListener('storage', onStorage)
+    refreshWorkspaceFromStorage()
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
+  return children
+}
+</file>
+
+<file path="src/app/router.tsx">
+import { createHashRouter, Navigate } from 'react-router-dom'
+import { NotebookPage } from '@/pages/notebook'
+import { NotebooksPage } from '@/pages/notebooks'
+import { AppLayout } from './component/AppLayout'
+
+export const router = createHashRouter([
+  {
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <NotebooksPage /> },
+      { path: 'notebooks/:notebookId', element: <NotebookPage /> },
+      { path: '*', element: <Navigate to="/" replace /> },
+    ],
+  },
+])
+</file>
+
+<file path="src/app/styles.css">
+@import 'tailwindcss';
+
+@layer base {
+  html {
+    font-size: var(--reading-size, 100%);
+    font-family: var(--reading-font, 'Segoe UI', var(--font-sans));
+  }
+
+  html[data-font='serif'] {
+    --reading-font: var(--font-serif);
+  }
+
+  html[data-font='mono'] {
+    --reading-font: var(--font-mono);
+  }
+
+  body {
+    @apply min-h-screen bg-stone-50 text-slate-900 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-700;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+</file>
+
+<file path="src/entities/notebook/@x/task.ts">
+export { updateNotebookById } from '../model/actions'
+</file>
+
+<file path="src/entities/notebook/model/actions.ts">
+import { createIdentity } from '@/shared/lib'
+import { updateWorkspace, type Notebook } from '@/shared/model/workspace'
+
+export type NotebookFormValues = Pick<Notebook, 'title' | 'priority'>
+
+export function updateNotebookById(id: string, update: (notebook: Notebook) => Notebook) {
+  updateWorkspace((workspace) => {
+    const index = workspace.notebooks.findIndex((notebook) => notebook.id === id)
+    if (index === -1) return workspace
+
+    const notebook = workspace.notebooks[index]
+    const updated = update(notebook)
+    if (updated === notebook) return workspace
+
+    const notebooks = [...workspace.notebooks]
+    notebooks[index] = { ...updated, updatedAt: Date.now() }
+    return { ...workspace, notebooks }
+  })
+}
+
+export function createNotebook(values: NotebookFormValues) {
+  const identity = createIdentity()
+  const notebook: Notebook = { ...identity, ...values, updatedAt: identity.createdAt, tasks: [] }
+  updateWorkspace((workspace) => ({ ...workspace, notebooks: [notebook, ...workspace.notebooks] }))
+  return notebook.id
+}
+
+export function editNotebook(id: string, values: NotebookFormValues) {
+  updateNotebookById(id, (notebook) =>
+    notebook.title === values.title && notebook.priority === values.priority
+      ? notebook
+      : { ...notebook, ...values },
+  )
+}
+
+export function deleteNotebook(id: string) {
+  updateWorkspace((workspace) => ({
+    ...workspace,
+    notebooks: workspace.notebooks.filter((notebook) => notebook.id !== id),
+  }))
+}
+</file>
+
+<file path="src/entities/notebook/index.ts">
+export {
+  createNotebook,
+  deleteNotebook,
+  editNotebook,
+  type NotebookFormValues,
+} from './model/actions'
+export {
+  notebookFieldsSchema as notebookFormSchema,
+  notebookTitleLimit,
+  type Notebook,
+} from '@/shared/model/workspace'
+export { NotebookCard } from './ui/notebook-card'
+</file>
+
+<file path="src/entities/task/model/actions.ts">
+import { updateNotebookById } from '@/entities/notebook/@x/task'
+import { createIdentity } from '@/shared/lib'
+import type { Task } from '@/shared/model/workspace'
+import type { TaskFormValues } from './formSchema'
+
+function updateTasks(notebookId: string, update: (tasks: Task[]) => Task[]) {
+  updateNotebookById(notebookId, (notebook) => {
+    const tasks = update(notebook.tasks)
+    return tasks.length === notebook.tasks.length &&
+      tasks.every((task, i) => task === notebook.tasks[i])
+      ? notebook
+      : { ...notebook, tasks }
+  })
+}
+
+function updateTaskById(notebookId: string, taskId: string, update: (task: Task) => Task) {
+  updateTasks(notebookId, (tasks) =>
+    tasks.map((task) => (task.id === taskId ? update(task) : task)),
+  )
+}
+
+function taskDetails({ text, priority, deadline }: TaskFormValues) {
+  return { text, priority, deadlineAt: deadline ? new Date(deadline).getTime() : undefined }
+}
+
+export function createTask(notebookId: string, values: TaskFormValues) {
+  const task: Task = { ...createIdentity(), ...taskDetails(values), completed: false }
+  updateTasks(notebookId, (tasks) => [task, ...tasks])
+}
+
+export function editTask(notebookId: string, taskId: string, values: TaskFormValues) {
+  const details = taskDetails(values)
+  updateTaskById(notebookId, taskId, (task) =>
+    task.text === details.text &&
+    task.priority === details.priority &&
+    task.deadlineAt === details.deadlineAt
+      ? task
+      : { ...task, ...details },
+  )
+}
+
+export function setTaskCompleted(notebookId: string, taskId: string, completed: boolean) {
+  updateTaskById(notebookId, taskId, (task) =>
+    task.completed === completed ? task : { ...task, completed },
+  )
+}
+
+export function deleteTask(notebookId: string, taskId: string) {
+  updateTasks(notebookId, (tasks) => tasks.filter((task) => task.id !== taskId))
+}
+
+export function clearCompletedTasks(notebookId: string) {
+  updateTasks(notebookId, (tasks) => tasks.filter((task) => !task.completed))
+}
+</file>
+
+<file path="src/entities/task/model/deadlines.ts">
+import { getLocalWeek } from '@/shared/lib'
+import type { Notebook, Task } from '@/shared/model/workspace'
+
+export type DeadlineTask = { notebook: Notebook; task: Task & { deadlineAt: number } }
+
+export function getDeadlineGroups(notebooks: Notebook[], now: number) {
+  const week = getLocalWeek(now)
+  const overdue: DeadlineTask[] = []
+  const upcoming: DeadlineTask[] = []
+
+  for (const notebook of notebooks) {
+    for (const task of notebook.tasks) {
+      const { deadlineAt, completed } = task
+      if (completed || deadlineAt === undefined || deadlineAt >= week.end) continue
+      const entry = { notebook, task: { ...task, deadlineAt } }
+      if (deadlineAt < now) overdue.push(entry)
+      else upcoming.push(entry)
+    }
+  }
+  const byDeadline = (a: DeadlineTask, b: DeadlineTask) => a.task.deadlineAt - b.task.deadlineAt
+  return {
+    label: week.label,
+    overdue: overdue.sort(byDeadline),
+    upcoming: upcoming.sort(byDeadline),
+  }
+}
+</file>
+
+<file path="src/entities/task/model/formSchema.ts">
+import { z } from 'zod'
+import { toLocalDateTime } from '@/shared/lib'
+import { taskFieldsSchema } from '@/shared/model/workspace'
+
+export const taskFormSchema = taskFieldsSchema.extend({
+  deadline: z.string().refine((value) => {
+    if (!value) return true
+    const time = new Date(value).getTime()
+    return Number.isFinite(time) && time >= 0 && value === toLocalDateTime(time)
+  }, 'Укажите дату и время'),
+})
+
+export type TaskFormValues = z.infer<typeof taskFormSchema>
+</file>
+
+<file path="src/entities/task/index.ts">
+export {
+  clearCompletedTasks,
+  createTask,
+  deleteTask,
+  editTask,
+  setTaskCompleted,
+} from './model/actions'
+export { getDeadlineGroups, type DeadlineTask } from './model/deadlines'
+export { taskFormSchema, type TaskFormValues } from './model/formSchema'
+export { taskTextLimit, type Task } from '@/shared/model/workspace'
+export { DeadlineList, type DeadlineRow } from './ui/deadline-list'
+export { TaskCard } from './ui/task-card'
+export { TaskSearchCard } from './ui/task-search-card'
+</file>
+
+<file path="src/features/notebook-editor/component/NewNotebookButton.tsx">
+import { Plus } from 'lucide-react'
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { notebookPath } from '@/shared/lib'
+import { Button } from '@/shared/ui'
+import { NotebookEditor } from './NotebookEditor'
+
+export function NewNotebookButton({ first = false }: { first?: boolean }) {
+  const [open, setOpen] = useState(false)
+  const navigate = useNavigate()
+
+  return (
+    <>
+      <Button
+        size={first ? 'lg' : 'md'}
+        onClick={() => setOpen(true)}
+        aria-label={first ? undefined : 'Новый блокнот'}
+        className={first ? undefined : 'max-sm:size-10 max-sm:px-0'}
+      >
+        <Plus size={18} aria-hidden />
+        <span className={first ? undefined : 'max-sm:sr-only'}>
+          {first ? 'Создать блокнот' : 'Новый блокнот'}
+        </span>
+      </Button>
+      {open && (
+        <NotebookEditor
+          onClose={() => setOpen(false)}
+          onCreated={(id) => navigate(notebookPath(id), { state: { focusTask: true } })}
+        />
+      )}
+    </>
+  )
+}
+</file>
+
+<file path="src/features/notebook-editor/component/NotebookEditor.tsx">
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useId } from 'react'
+import { useForm } from 'react-hook-form'
+import {
+  createNotebook,
+  editNotebook,
+  notebookFormSchema,
+  notebookTitleLimit,
+  type Notebook,
+  type NotebookFormValues,
+} from '@/entities/notebook'
+import { priorities, priorityLabels } from '@/shared/model/workspace'
+import { Button, Field, Input, Modal, PriorityChoice } from '@/shared/ui'
+
+type Props = {
+  notebook?: Notebook
+  onClose: () => void
+  onCreated?: (id: string) => void
+}
+
+export function NotebookEditor({ notebook, onClose, onCreated }: Props) {
+  const titleId = useId()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<NotebookFormValues>({
+    resolver: zodResolver(notebookFormSchema),
+    defaultValues: { title: notebook?.title ?? '', priority: notebook?.priority ?? 'medium' },
+  })
+
+  function save(values: NotebookFormValues) {
+    if (notebook) {
+      editNotebook(notebook.id, values)
+      onClose()
+      return
+    }
+    const id = createNotebook(values)
+    onClose()
+    onCreated?.(id)
+  }
+
+  return (
+    <Modal title={notebook ? 'Редактировать блокнот' : 'Новый блокнот'} onClose={onClose}>
+      <form className="space-y-5" onSubmit={handleSubmit(save)} noValidate>
+        <Field id={titleId} label="Название" error={errors.title?.message}>
+          <Input
+            id={titleId}
+            placeholder="Например, Учёба"
+            maxLength={notebookTitleLimit}
+            aria-invalid={Boolean(errors.title)}
+            aria-describedby={errors.title ? titleId + '-error' : undefined}
+            data-initial-focus
+            {...register('title')}
+          />
+        </Field>
+        <fieldset>
+          <legend className="mb-2 text-sm font-semibold">Приоритет и цвет</legend>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {priorities.map((priority) => (
+              <PriorityChoice key={priority} value={priority} {...register('priority')}>
+                {priorityLabels[priority]}
+              </PriorityChoice>
+            ))}
+          </div>
+        </fieldset>
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button variant="secondary" onClick={onClose}>
+            Отмена
+          </Button>
+          <Button type="submit">{notebook ? 'Сохранить' : 'Создать блокнот'}</Button>
+        </div>
+      </form>
+    </Modal>
+  )
+}
+</file>
+
+<file path="src/features/notebook-editor/index.ts">
+export { NewNotebookButton } from './component/NewNotebookButton'
+export { NotebookEditor } from './component/NotebookEditor'
+</file>
+
+<file path="src/features/preferences/component/PreferencesDialog.tsx">
+import { useId } from 'react'
+import {
+  defaultPreferences,
+  fontLabels,
+  fontOptions,
+  maxFontSize,
+  minFontSize,
+  useWorkspace,
+  type Preferences,
+} from '@/shared/model/workspace'
+import { Button, Field, Modal, Select } from '@/shared/ui'
+import { updatePreferences } from '../model/actions'
+
+export function PreferencesDialog({ onClose }: { onClose: () => void }) {
+  const preferences = useWorkspace((workspace) => workspace.preferences)
+  const fontId = useId()
+  const sizeId = useId()
+
+  return (
+    <Modal title="Оформление" onClose={onClose}>
+      <div className="space-y-5">
+        <Field id={fontId} label="Шрифт">
+          <Select
+            id={fontId}
+            data-initial-focus
+            value={preferences.font}
+            onChange={(event) =>
+              updatePreferences({ font: event.target.value as Preferences['font'] })
+            }
+          >
+            {fontOptions.map((font) => (
+              <option key={font} value={font}>
+                {fontLabels[font]}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <div>
+          <div className="mb-2 flex items-center justify-between gap-2 text-sm">
+            <label htmlFor={sizeId} className="font-semibold">
+              Размер текста
+            </label>
+            <output htmlFor={sizeId} className="tabular-nums text-stone-600">
+              {preferences.fontSize} px
+            </output>
+          </div>
+          <input
+            id={sizeId}
+            className="w-full cursor-pointer accent-blue-700"
+            type="range"
+            min={minFontSize}
+            max={maxFontSize}
+            step={1}
+            value={preferences.fontSize}
+            onChange={(event) => updatePreferences({ fontSize: event.target.valueAsNumber })}
+          />
+        </div>
+        <div className="flex flex-wrap justify-between gap-2">
+          <Button variant="ghost" onClick={() => updatePreferences(defaultPreferences)}>
+            Сбросить
+          </Button>
+          <Button onClick={onClose}>Готово</Button>
+        </div>
+      </div>
+    </Modal>
+  )
+}
+</file>
+
+<file path="src/features/preferences/model/actions.ts">
+import { updateWorkspace, type Preferences } from '@/shared/model/workspace'
+
+export function updatePreferences(values: Partial<Preferences>) {
+  updateWorkspace((workspace) => ({
+    ...workspace,
+    preferences: { ...workspace.preferences, ...values },
+  }))
+}
+</file>
+
+<file path="src/features/preferences/index.ts">
+export { PreferencesDialog } from './component/PreferencesDialog'
+</file>
+
+<file path="src/features/search/model/search.store.ts">
+import { Store, useStore } from '@tanstack/react-store'
+
+type SearchState = {
+  workspace: string
+  notebook: { id: string; query: string } | null
+}
+
+const store = new Store<SearchState>({ workspace: '', notebook: null })
+
+export function useSearchQuery(notebookId?: string) {
+  return useStore(store, (state) => {
+    if (!notebookId) return state.workspace
+    return state.notebook?.id === notebookId ? state.notebook.query : ''
+  })
+}
+
+export function setSearchQuery(query: string, notebookId?: string) {
+  store.setState((state) =>
+    notebookId ? { ...state, notebook: { id: notebookId, query } } : { ...state, workspace: query },
+  )
+}
+
+export function clearSearchQuery(notebookId?: string) {
+  store.setState((state) => {
+    if (!notebookId) return { ...state, workspace: '' }
+    return state.notebook?.id === notebookId ? { ...state, notebook: null } : state
+  })
+}
+</file>
+
+<file path="src/features/search/model/selectors.ts">
+import type { Notebook, Task } from '@/shared/model/workspace'
+
+export type LocatedTask = { notebook: Notebook; task: Task }
+
+const normalize = (value: string) => value.trim().toLocaleLowerCase('ru')
+
+export function searchTasks(tasks: Task[], search: string) {
+  const query = normalize(search)
+  return query ? tasks.filter((task) => normalize(task.text).includes(query)) : tasks
+}
+
+export function searchWorkspace(notebooks: Notebook[], search: string) {
+  const query = normalize(search)
+  const active: LocatedTask[] = []
+  const completed: LocatedTask[] = []
+  const matches = notebooks.filter((notebook) => normalize(notebook.title).includes(query))
+
+  for (const notebook of notebooks) {
+    for (const task of searchTasks(notebook.tasks, query)) {
+      const group = task.completed ? completed : active
+      group.push({ notebook, task })
+    }
+  }
+  return { notebooks: matches, active, completed }
+}
+</file>
+
+<file path="src/features/search/index.ts">
+export { clearSearchQuery, setSearchQuery, useSearchQuery } from './model/search.store'
+export { searchTasks, searchWorkspace, type LocatedTask } from './model/selectors'
+</file>
+
+<file path="src/features/sort-items/model/actions.ts">
+import { updateWorkspace, type NotebookSortMode, type SortMode } from '@/shared/model/workspace'
+
+export function setSortMode(sortMode: SortMode) {
+  updateWorkspace((workspace) => ({ ...workspace, sortMode }))
+}
+
+export function setNotebookSortMode(notebookSortMode: NotebookSortMode) {
+  updateWorkspace((workspace) => ({ ...workspace, notebookSortMode }))
+}
+</file>
+
+<file path="src/features/sort-items/model/selectors.ts">
+import {
+  priorityRank,
+  type Notebook,
+  type NotebookSortMode,
+  type SortMode,
+  type Task,
+} from '@/shared/model/workspace'
+
+const collator = new Intl.Collator('ru', { sensitivity: 'base', numeric: true })
+
+export function sortNotebooks(notebooks: Notebook[], mode: NotebookSortMode) {
+  const byUpdate = (a: Notebook, b: Notebook) =>
+    b.updatedAt - a.updatedAt || b.createdAt - a.createdAt
+  return [...notebooks].sort(
+    mode === 'name' ? (a, b) => collator.compare(a.title, b.title) || byUpdate(a, b) : byUpdate,
+  )
+}
+
+const newestFirst = (a: Task, b: Task) => b.createdAt - a.createdAt
+const compare: Record<SortMode, (a: Task, b: Task) => number> = {
+  newest: newestFirst,
+  oldest: (a, b) => a.createdAt - b.createdAt,
+  priority: (a, b) => priorityRank[b.priority] - priorityRank[a.priority] || newestFirst(a, b),
+  name: (a, b) => collator.compare(a.text, b.text) || newestFirst(a, b),
+}
+
+export function sortTasks(tasks: Task[], mode: SortMode) {
+  const ordered = [...tasks]
+  if (mode === 'oldest') ordered.reverse()
+  return ordered.sort(compare[mode])
+}
+</file>
+
+<file path="src/features/sort-items/index.ts">
+export { setNotebookSortMode, setSortMode } from './model/actions'
+export { sortNotebooks, sortTasks } from './model/selectors'
+</file>
+
+<file path="src/features/task-editor/component/TaskForm.tsx">
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Plus } from 'lucide-react'
+import { useId } from 'react'
+import { useForm } from 'react-hook-form'
+import {
+  createTask,
+  taskFormSchema,
+  taskTextLimit,
+  type Task,
+  type TaskFormValues,
+} from '@/entities/task'
+import { toLocalDateTime } from '@/shared/lib'
+import { priorities, priorityLabels } from '@/shared/model/workspace'
+import { Button, Field, Input, PriorityField } from '@/shared/ui'
+
+type Props =
+  | { notebookId: string; autoFocus?: boolean; task?: never }
+  | { task: Task; onSave: (values: TaskFormValues) => void; onCancel: () => void }
+
+const priorityOptions = priorities.map((value) => ({ value, label: priorityLabels[value] }))
+
+export function TaskForm(props: Props) {
+  const textId = useId()
+  const priorityId = useId()
+  const deadlineId = useId()
+  const { task } = props
+  const {
+    register,
+    handleSubmit,
+    resetField,
+    setFocus,
+    formState: { errors },
+  } = useForm<TaskFormValues>({
+    resolver: zodResolver(taskFormSchema),
+    defaultValues: {
+      text: task?.text ?? '',
+      priority: task?.priority ?? 'medium',
+      deadline: task?.deadlineAt === undefined ? '' : toLocalDateTime(task.deadlineAt),
+    },
+  })
+
+  function save(values: TaskFormValues) {
+    if (props.task) {
+      props.onSave(values)
+      return
+    }
+
+    createTask(props.notebookId, values)
+    resetField('text')
+    resetField('deadline')
+    setFocus('text')
+  }
+
+  return (
+    <form
+      className={
+        task
+          ? 'space-y-4'
+          : 'grid gap-2 sm:grid-cols-2 md:grid-cols-[minmax(0,1fr)_auto_auto_auto] md:items-end'
+      }
+      onSubmit={handleSubmit(save)}
+      noValidate
+    >
+      <div className={task ? undefined : 'sm:col-span-2 md:col-span-1'}>
+        <Field id={textId} label={task ? 'Текст дела' : 'Новое дело'} error={errors.text?.message}>
+          <Input
+            id={textId}
+            placeholder="Что нужно сделать?"
+            maxLength={taskTextLimit}
+            aria-invalid={Boolean(errors.text)}
+            aria-describedby={errors.text ? textId + '-error' : undefined}
+            autoFocus={'autoFocus' in props && props.autoFocus}
+            data-initial-focus={task ? '' : undefined}
+            {...register('text')}
+          />
+        </Field>
+      </div>
+      <PriorityField id={priorityId} options={priorityOptions} {...register('priority')} />
+      <Field id={deadlineId} label="Дедлайн (необязательно)" error={errors.deadline?.message}>
+        <Input
+          id={deadlineId}
+          type="datetime-local"
+          aria-invalid={Boolean(errors.deadline)}
+          aria-describedby={errors.deadline ? deadlineId + '-error' : undefined}
+          {...register('deadline')}
+        />
+      </Field>
+      {props.task ? (
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button variant="secondary" onClick={props.onCancel}>
+            Отмена
+          </Button>
+          <Button type="submit">Сохранить</Button>
+        </div>
+      ) : (
+        <Button type="submit" className="sm:col-span-2 md:col-span-1">
+          <Plus size={17} aria-hidden /> Добавить дело
+        </Button>
+      )}
+    </form>
+  )
+}
+</file>
+
+<file path="src/features/task-editor/index.ts">
+export { TaskForm } from './component/TaskForm'
+</file>
+
+<file path="src/pages/notebook/component/NotebookPage.tsx">
+import { ArrowLeft } from 'lucide-react'
+import { useEffect } from 'react'
+import { useLocation, useParams, useSearchParams } from 'react-router-dom'
+import { clearSearchQuery, useSearchQuery } from '@/features/search'
+import { useWorkspace } from '@/shared/model/workspace'
+import { LinkButton } from '@/shared/routing'
+import { NotebookDetail } from '@/widgets/notebook-detail'
+
+export function NotebookPage() {
+  const { notebookId } = useParams()
+  const { state } = useLocation()
+  const [params] = useSearchParams()
+  const query = useSearchQuery(notebookId).trim()
+  const workspaceQuery = useSearchQuery().trim()
+  const fromSearch = params.get('from') === 'search' && Boolean(workspaceQuery)
+  const notebook = useWorkspace((workspace) =>
+    workspace.notebooks.find((item) => item.id === notebookId),
+  )
+
+  useEffect(() => {
+    if (notebookId) return () => clearSearchQuery(notebookId)
+  }, [notebookId])
+
+  if (notebook) {
+    return (
+      <NotebookDetail
+        key={notebook.id}
+        notebook={notebook}
+        autoFocusTask={state?.focusTask === true}
+        query={query}
+        highlightedId={params.get('task')}
+        fromSearch={fromSearch}
+      />
+    )
+  }
+
+  return (
+    <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
+      <h1 className="text-xl font-bold">Блокнот не найден</h1>
+      <LinkButton to="/" variant="secondary" onClick={() => clearSearchQuery()}>
+        <ArrowLeft size={17} aria-hidden /> К блокнотам
+      </LinkButton>
+    </section>
+  )
+}
+</file>
+
+<file path="src/pages/notebook/index.ts">
+export { NotebookPage } from './component/NotebookPage'
+</file>
+
+<file path="src/pages/notebooks/component/NotebooksPage.tsx">
+import { ArrowDownWideNarrow, NotebookPen } from 'lucide-react'
+import { useMemo } from 'react'
+import { NotebookCard } from '@/entities/notebook'
+import { NewNotebookButton } from '@/features/notebook-editor'
+import { clearSearchQuery, useSearchQuery } from '@/features/search'
+import { setNotebookSortMode, sortNotebooks } from '@/features/sort-items'
+import { notebookPath } from '@/shared/lib'
+import { useWorkspace, type NotebookSortMode } from '@/shared/model/workspace'
+import { EmptyState, Select } from '@/shared/ui'
+import { DeadlineOverview } from '@/widgets/deadline-overview'
+import { WorkspaceSearchResults } from '@/widgets/workspace-search-results'
+
+const notebookSortOptions: { value: NotebookSortMode; label: string }[] = [
+  { value: 'updated', label: 'По последнему изменению' },
+  { value: 'name', label: 'По названию' },
+]
+
+export function NotebooksPage() {
+  const notebooks = useWorkspace((workspace) => workspace.notebooks)
+  const mode = useWorkspace((workspace) => workspace.notebookSortMode)
+  const query = useSearchQuery().trim()
+  const ordered = useMemo(() => sortNotebooks(notebooks, mode), [notebooks, mode])
+
+  if (query) {
+    return (
+      <WorkspaceSearchResults
+        notebooks={ordered}
+        query={query}
+        onClearSearch={() => clearSearchQuery()}
+      />
+    )
+  }
+
+  return (
+    <div className="space-y-6">
+      <DeadlineOverview notebooks={notebooks} />
+      <section aria-labelledby="notebooks-heading" className="space-y-6">
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <h1 id="notebooks-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Блокноты
+            </h1>
+            {notebooks.length > 0 && (
+              <p className="text-sm text-stone-600">Всего: {notebooks.length}</p>
+            )}
+          </div>
+          {notebooks.length > 0 && (
+            <div className="relative min-w-0 max-w-full">
+              <ArrowDownWideNarrow
+                size={16}
+                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-700"
+                aria-hidden
+              />
+              <Select
+                aria-label="Сортировка блокнотов"
+                appearance="control"
+                className="pl-9"
+                value={mode}
+                onChange={(event) => {
+                  const option = notebookSortOptions.find(
+                    ({ value }) => value === event.target.value,
+                  )
+                  if (option) setNotebookSortMode(option.value)
+                }}
+              >
+                {notebookSortOptions.map(({ value, label }) => (
+                  <option value={value} key={value}>
+                    {label}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          )}
+        </header>
+        {ordered.length ? (
+          <ul aria-label="Список блокнотов" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ordered.map((notebook) => (
+              <li key={notebook.id}>
+                <NotebookCard to={notebookPath(notebook.id)} notebook={notebook} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyState
+            message="Собирайте дела по темам и отмечайте выполненное."
+            icon={<NotebookPen size={26} className="text-blue-800" aria-hidden />}
+            dashed
+          >
+            <h2 className="text-xl font-bold">Создайте первый блокнот</h2>
+            <NewNotebookButton first />
+          </EmptyState>
+        )}
+      </section>
+    </div>
+  )
+}
+</file>
+
+<file path="src/pages/notebooks/index.ts">
+export { NotebooksPage } from './component/NotebooksPage'
+</file>
+
+<file path="src/shared/lib/date.ts">
+const dateTime = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' })
+const dayAndMonth = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' })
+
+export function formatDateTime(timestamp: number) {
+  return dateTime.format(timestamp)
+}
+
+export function toLocalDateTime(timestamp: number) {
+  const date = new Date(timestamp)
+  const pad = (value: number, width = 2) => String(value).padStart(width, '0')
+  return (
+    pad(date.getFullYear(), 4) +
+    '-' +
+    pad(date.getMonth() + 1) +
+    '-' +
+    pad(date.getDate()) +
+    'T' +
+    pad(date.getHours()) +
+    ':' +
+    pad(date.getMinutes())
+  )
+}
+
+export function getLocalWeek(timestamp: number) {
+  const start = new Date(timestamp)
+  start.setHours(0, 0, 0, 0)
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7))
+  const sunday = new Date(start)
+  sunday.setDate(start.getDate() + 6)
+  const nextMonday = new Date(start)
+  nextMonday.setDate(start.getDate() + 7)
+  const firstDay =
+    start.getMonth() === sunday.getMonth() ? String(start.getDate()) : dayAndMonth.format(start)
+
+  return { label: firstDay + ' – ' + dayAndMonth.format(sunday), end: nextMonday.getTime() }
+}
+</file>
+
+<file path="src/shared/lib/id.ts">
+export function createIdentity() {
+  const values = crypto.getRandomValues(new Uint32Array(4))
+  return {
+    id: Array.from(values, (value) => value.toString(16).padStart(8, '0')).join(''),
+    createdAt: Date.now(),
+  }
+}
+</file>
+
+<file path="src/shared/lib/index.ts">
+export { formatDateTime, getLocalWeek, toLocalDateTime } from './date'
+export { createIdentity } from './id'
+export { notebookPath, taskAnchorId } from './notebookPath'
+</file>
+
+<file path="src/shared/lib/notebookPath.ts">
+export function notebookPath(id: string, taskId?: string, fromSearch = false) {
+  const params = new URLSearchParams()
+  if (taskId) params.set('task', taskId)
+  if (fromSearch) params.set('from', 'search')
+  return '/notebooks/' + encodeURIComponent(id) + (params.size ? '?' + params : '')
+}
+
+export function taskAnchorId(taskId: string) {
+  return 'task-' + taskId
+}
+</file>
+
+<file path="src/shared/model/workspace/index.ts">
+export * from './preferences'
+export * from './priority'
+export {
+  notebookFieldsSchema,
+  notebookTitleLimit,
+  taskFieldsSchema,
+  taskTextLimit,
+  type Notebook,
+  type NotebookSortMode,
+  type SortMode,
+  type Task,
+  type Workspace,
+} from './schema'
+export {
+  refreshWorkspaceFromStorage,
+  store,
+  updateWorkspace,
+  useStorageStatus,
+  useWorkspace,
+} from './store'
+export { workspaceStorageKey, type StorageStatus } from './storage'
+</file>
+
+<file path="src/shared/model/workspace/preferences.ts">
+import { z } from 'zod'
+
+export const fontLabels = { sans: 'Системный', serif: 'С засечками', mono: 'Моноширинный' }
+export const fontOptions = ['sans', 'serif', 'mono'] as const
+export const minFontSize = 14
+export const maxFontSize = 22
+
+export const preferencesSchema = z.object({
+  font: z.enum(fontOptions),
+  fontSize: z.number().int().min(minFontSize).max(maxFontSize),
+})
+
+export type Preferences = z.infer<typeof preferencesSchema>
+export const defaultPreferences: Preferences = { font: 'sans', fontSize: 16 }
+</file>
+
+<file path="src/shared/model/workspace/priority.ts">
+export const priorities = ['low', 'medium', 'high'] as const
+export type Priority = (typeof priorities)[number]
+
+export const priorityLabels: Record<Priority, string> = {
+  low: 'Низкий',
+  medium: 'Средний',
+  high: 'Высокий',
+}
+
+export const priorityRank: Record<Priority, number> = { low: 0, medium: 1, high: 2 }
+</file>
+
+<file path="src/shared/model/workspace/schema.ts">
+import { z } from 'zod'
+import { defaultPreferences, preferencesSchema } from './preferences'
+import { priorities } from './priority'
+
+export const sortModes = ['newest', 'oldest', 'priority', 'name'] as const
+export type SortMode = (typeof sortModes)[number]
+
+const notebookSortModes = ['updated', 'name'] as const
+export type NotebookSortMode = (typeof notebookSortModes)[number]
+
+export const notebookTitleLimit = 60
+export const taskTextLimit = 300
+
+export const notebookFieldsSchema = z.object({
+  title: z.string().trim().min(1, 'Введите название блокнота').max(notebookTitleLimit),
+  priority: z.enum(priorities),
+})
+
+export const taskFieldsSchema = z.object({
+  text: z.string().trim().min(1, 'Введите текст дела').max(taskTextLimit),
+  priority: z.enum(priorities),
+})
+
+const timestampSchema = z.number().int().nonnegative().max(8_640_000_000_000_000)
+const identitySchema = z.object({
+  id: z.string().min(1),
+  createdAt: timestampSchema,
+})
+const taskSchema = taskFieldsSchema.extend(identitySchema.shape).extend({
+  completed: z.boolean(),
+  deadlineAt: timestampSchema.optional(),
+})
+const notebookSchema = notebookFieldsSchema
+  .extend(identitySchema.shape)
+  .extend({
+    tasks: z.array(taskSchema),
+    updatedAt: timestampSchema.optional(),
+  })
+  .transform((notebook) => ({ ...notebook, updatedAt: notebook.updatedAt ?? notebook.createdAt }))
+
+export const workspaceSchema = z.object({
+  version: z.literal(1),
+  notebooks: z.array(notebookSchema),
+  preferences: preferencesSchema,
+  sortMode: z.enum(sortModes),
+  notebookSortMode: z.enum(notebookSortModes).default('updated'),
+})
+
+export type Task = z.infer<typeof taskSchema>
+export type Notebook = z.infer<typeof notebookSchema>
+export type Workspace = z.infer<typeof workspaceSchema>
+
+export const emptyWorkspace: Workspace = {
+  version: 1,
+  notebooks: [],
+  preferences: defaultPreferences,
+  sortMode: 'newest',
+  notebookSortMode: 'updated',
+}
+</file>
+
+<file path="src/shared/model/workspace/storage.ts">
+import { emptyWorkspace, workspaceSchema, type Workspace } from './schema'
+
+export const workspaceStorageKey = 'todo-web-dev.workspace.v1'
+
+export type StorageStatus = 'ready' | 'unreadable' | 'unsaved'
+
+type Snapshot = { workspace: Workspace; storageStatus: StorageStatus }
+
+const unreadable: Snapshot = { workspace: emptyWorkspace, storageStatus: 'unreadable' }
+let cached: { raw: string | null; snapshot: Snapshot } | undefined
+
+export function readChangedWorkspace(): Snapshot | undefined {
+  let raw: string | null
+  try {
+    raw = localStorage.getItem(workspaceStorageKey)
+  } catch {
+    cached = undefined
+    return unreadable
+  }
+  if (cached?.raw === raw) return
+
+  let snapshot: Snapshot
+  try {
+    const workspace = raw === null ? emptyWorkspace : workspaceSchema.parse(JSON.parse(raw))
+    snapshot = { workspace, storageStatus: 'ready' }
+  } catch {
+    snapshot = unreadable
+  }
+  cached = { raw, snapshot }
+  return snapshot
+}
+
+export function readWorkspace(): Snapshot {
+  return readChangedWorkspace() ?? cached?.snapshot ?? unreadable
+}
+
+export function saveWorkspace(workspace: Workspace): StorageStatus {
+  try {
+    const raw = JSON.stringify(workspace)
+    localStorage.setItem(workspaceStorageKey, raw)
+    cached = { raw, snapshot: { workspace, storageStatus: 'ready' } }
+    return 'ready'
+  } catch {
+    return 'unsaved'
+  }
+}
+</file>
+
+<file path="src/shared/model/workspace/store.ts">
+import { Store, useStore } from '@tanstack/react-store'
+import type { Workspace } from './schema'
+import { readChangedWorkspace, readWorkspace, saveWorkspace } from './storage'
+
+export const store = new Store(readWorkspace())
+
+export function useWorkspace<T>(select: (workspace: Workspace) => T) {
+  return useStore(store, (state) => select(state.workspace))
+}
+
+export function useStorageStatus() {
+  return useStore(store, (state) => state.storageStatus)
+}
+
+export function refreshWorkspaceFromStorage() {
+  store.setState((current) => {
+    if (current.storageStatus === 'unsaved') return current
+    const latest = readChangedWorkspace()
+    if (!latest) return current
+    return latest.storageStatus === 'ready'
+      ? latest
+      : { ...current, storageStatus: latest.storageStatus }
+  })
+}
+
+export function updateWorkspace(update: (workspace: Workspace) => Workspace) {
+  store.setState((current) => {
+    // The storage event from another tab may still be queued when this action starts.
+    const latest = current.storageStatus === 'ready' ? readChangedWorkspace() : undefined
+    const base = latest?.storageStatus === 'ready' ? latest.workspace : current.workspace
+    const status = latest?.storageStatus ?? current.storageStatus
+    const workspace = update(base)
+    if (workspace === base && status !== 'unsaved') {
+      return workspace === current.workspace && status === current.storageStatus
+        ? current
+        : { workspace, storageStatus: status }
+    }
+    const storageStatus =
+      status === 'unreadable' ? 'unreadable' : saveWorkspace(workspace)
+    return { workspace, storageStatus }
+  })
+}
+</file>
+
+<file path="src/shared/ui/button/Button.tsx">
+import type { VariantProps } from 'class-variance-authority'
+import type { ComponentProps } from 'react'
+import { buttonVariants } from './buttonVariants'
+
+export type ButtonProps = ComponentProps<'button'> & VariantProps<typeof buttonVariants>
+
+export function Button({ variant, size, className, type = 'button', ...props }: ButtonProps) {
+  return <button type={type} className={buttonVariants({ variant, size, className })} {...props} />
+}
+</file>
+
+<file path="src/shared/ui/button/buttonVariants.ts">
+import { cva } from 'class-variance-authority'
+
+export const buttonVariants = cva(
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+  {
+    variants: {
+      variant: {
+        primary: 'bg-blue-700 text-white hover:bg-blue-800',
+        secondary: 'bg-slate-100 text-slate-700 hover:bg-slate-200',
+        ghost: 'text-slate-700 hover:bg-slate-100',
+      },
+      size: {
+        md: 'min-h-11 px-3 py-2',
+        lg: 'min-h-12 px-5 py-3',
+        icon: 'size-9 shrink-0',
+      },
+    },
+    defaultVariants: { variant: 'primary', size: 'md' },
+  },
+)
+</file>
+
+<file path="src/shared/ui/button/index.ts">
+export { Button } from './Button'
+export { buttonVariants } from './buttonVariants'
+</file>
+
+<file path="src/shared/ui/checkbox/Checkbox.tsx">
+import type { ComponentProps } from 'react'
+
+export function Checkbox(props: Omit<ComponentProps<'input'>, 'type' | 'className'>) {
+  return <input type="checkbox" className="size-5 cursor-pointer accent-emerald-800" {...props} />
+}
+</file>
+
+<file path="src/shared/ui/checkbox/index.ts">
+export { Checkbox } from './Checkbox'
+</file>
+
+<file path="src/shared/ui/confirm-dialog/ConfirmDialog.tsx">
+import { Button } from '../button'
+import { Modal } from '../modal'
+
+type Props = {
+  title: string
+  description: string
+  onClose: () => void
+  onConfirm: () => void
+  confirmLabel?: string
+}
+
+export function ConfirmDialog({
+  title,
+  description,
+  onClose,
+  onConfirm,
+  confirmLabel = 'Удалить',
+}: Props) {
+  return (
+    <Modal title={title} description={description} onClose={onClose}>
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button variant="secondary" onClick={onClose} data-initial-focus>
+          Отмена
+        </Button>
+        <Button onClick={onConfirm}>{confirmLabel}</Button>
+      </div>
+    </Modal>
+  )
+}
+</file>
+
+<file path="src/shared/ui/confirm-dialog/index.ts">
+export { ConfirmDialog } from './ConfirmDialog'
+</file>
+
+<file path="src/shared/ui/date-stamp/DateStamp.tsx">
+import { CalendarDays, Clock3 } from 'lucide-react'
+import { formatDateTime } from '@/shared/lib'
+
+type Props = { timestamp: number; label?: string; kind?: 'date' | 'deadline' }
+
+export function DateStamp({ timestamp, label, kind = 'date' }: Props) {
+  const Icon = kind === 'deadline' ? CalendarDays : Clock3
+  return (
+    <span
+      className={
+        'inline-flex min-w-0 items-start gap-1.5 text-xs ' +
+        (kind === 'deadline' ? 'text-blue-800' : 'text-stone-600')
+      }
+    >
+      <Icon className="mt-0.5 shrink-0" size={13} aria-hidden />
+      <time dateTime={new Date(timestamp).toISOString()}>
+        {label && label + ' '}
+        {formatDateTime(timestamp)}
+      </time>
+    </span>
+  )
+}
+</file>
+
+<file path="src/shared/ui/date-stamp/index.ts">
+export { DateStamp } from './DateStamp'
+</file>
+
+<file path="src/shared/ui/empty-state/EmptyState.tsx">
+import type { ReactNode } from 'react'
+
+type Props = { message: string; icon?: ReactNode; children?: ReactNode; dashed?: boolean }
+
+export function EmptyState({ message, icon, children, dashed = false }: Props) {
+  return (
+    <div
+      className={
+        'grid min-h-30 place-content-center justify-items-center gap-2 rounded-xl border border-slate-300 px-4 py-6 text-center text-slate-600 ' +
+        (dashed ? 'border-dashed' : 'bg-white')
+      }
+    >
+      {icon}
+      <p className="text-sm">{message}</p>
+      {children}
+    </div>
+  )
+}
+</file>
+
+<file path="src/shared/ui/empty-state/index.ts">
+export { EmptyState } from './EmptyState'
+</file>
+
+<file path="src/shared/ui/field/Field.tsx">
+import type { ReactNode } from 'react'
+
+type Props = {
+  id: string
+  label: string
+  error?: string
+  children: ReactNode
+}
+
+export function Field({ id, label, error, children }: Props) {
+  return (
+    <div className="min-w-0 space-y-1.5">
+      <label htmlFor={id} className="block text-xs font-semibold text-slate-700">
+        {label}
+      </label>
+      {children}
+      {error && (
+        <p id={id + '-error'} className="text-sm text-red-700" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+</file>
+
+<file path="src/shared/ui/field/fieldClass.ts">
+import { cva } from 'class-variance-authority'
+
+export const fieldClass = cva(
+  'min-h-11 min-w-0 w-full rounded-xl border px-3 py-2 text-sm placeholder:text-stone-500 aria-invalid:border-red-600',
+  {
+    variants: {
+      appearance: {
+        field: 'border-slate-300 bg-white text-slate-900',
+        control: 'border-slate-100 bg-slate-100 font-semibold text-slate-700 hover:bg-slate-200',
+      },
+    },
+    defaultVariants: { appearance: 'field' },
+  },
+)
+</file>
+
+<file path="src/shared/ui/field/index.ts">
+export { Input } from './Input'
+export { Select } from './Select'
+export { Field } from './Field'
+</file>
+
+<file path="src/shared/ui/field/Input.tsx">
+import type { ComponentProps } from 'react'
+import { fieldClass } from './fieldClass'
+
+export function Input({ className, ...props }: ComponentProps<'input'>) {
+  return <input className={fieldClass({ className })} {...props} />
+}
+</file>
+
+<file path="src/shared/ui/field/Select.tsx">
+import type { VariantProps } from 'class-variance-authority'
+import type { ComponentProps } from 'react'
+import { fieldClass } from './fieldClass'
+
+type Props = ComponentProps<'select'> & VariantProps<typeof fieldClass>
+
+export function Select({ appearance, className, ...props }: Props) {
+  return <select className={fieldClass({ appearance, className })} {...props} />
+}
+</file>
+
+<file path="src/shared/ui/floating-label/FloatingLabel.tsx">
+import type { ComponentProps } from 'react'
+
+export function FloatingLabel({ children, ...props }: Omit<ComponentProps<'label'>, 'className'>) {
+  return (
+    <label
+      className="absolute top-3 left-2.5 z-10 -translate-y-1/2 rounded bg-white px-1 text-xs font-semibold whitespace-nowrap text-slate-700"
+      {...props}
+    >
+      {children}
+    </label>
+  )
+}
+</file>
+
+<file path="src/shared/ui/floating-label/index.ts">
+export { FloatingLabel } from './FloatingLabel'
+</file>
+
+<file path="src/shared/ui/modal/index.ts">
+export { Modal } from './Modal'
+</file>
+
+<file path="src/shared/ui/modal/Modal.tsx">
+import * as Dialog from '@radix-ui/react-dialog'
+import { X } from 'lucide-react'
+import { useRef, useState, type ReactNode } from 'react'
+import { buttonVariants } from '../button'
+
+type Props = {
+  title: string
+  description?: string
+  onClose: () => void
+  children: ReactNode
+}
+
+export function Modal({ title, description, onClose, children }: Props) {
+  const [trigger] = useState(() => document.activeElement as HTMLElement | null)
+  const content = useRef<HTMLDivElement>(null)
+
+  return (
+    <Dialog.Root
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose()
+      }}
+    >
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-30 bg-stone-950/45 motion-safe:animate-[fade-in_180ms_ease-out_both]" />
+        <Dialog.Content
+          ref={content}
+          {...(!description && { 'aria-describedby': undefined })}
+          className="fixed inset-x-4 top-1/2 z-40 mx-auto max-h-[85dvh] max-w-lg -translate-y-1/2 overflow-auto rounded-3xl border border-stone-200 bg-white p-5 shadow-xl motion-safe:animate-[enter_200ms_ease-out_both] sm:p-7"
+          onOpenAutoFocus={(event) => {
+            const field = content.current?.querySelector<HTMLElement>('[data-initial-focus]')
+            if (field) {
+              event.preventDefault()
+              field.focus()
+            }
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault()
+            if (document.activeElement === document.body && trigger?.isConnected) trigger.focus()
+          }}
+        >
+          <div className="mb-5 flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <Dialog.Title className="wrap-anywhere text-xl font-bold tracking-tight text-stone-950">
+                {title}
+              </Dialog.Title>
+              {description && (
+                <Dialog.Description className="mt-2 wrap-anywhere text-sm text-stone-600">
+                  {description}
+                </Dialog.Description>
+              )}
+            </div>
+            <Dialog.Close
+              aria-label="Закрыть окно"
+              className={buttonVariants({
+                variant: 'secondary',
+                size: 'icon',
+                className: '-mr-2 -mt-2',
+              })}
+            >
+              <X size={18} aria-hidden />
+            </Dialog.Close>
+          </div>
+          {children}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}
+</file>
+
+<file path="src/shared/ui/priority-field/index.ts">
+export { PriorityChoice } from './PriorityChoice'
+export { PriorityField } from './PriorityField'
+</file>
+
+<file path="src/shared/ui/priority-field/PriorityChoice.tsx">
+import type { ComponentProps, ReactNode } from 'react'
+import type { PriorityTone } from '../priority-label'
+import { priorityChoiceVariants } from './priorityChoiceVariants'
+
+type Props = ComponentProps<'input'> & { value: PriorityTone; children: ReactNode }
+
+export function PriorityChoice({ value, children, ...props }: Props) {
+  return (
+    <label className={priorityChoiceVariants({ priority: value })}>
+      <input type="radio" value={value} className="size-4 shrink-0 accent-current" {...props} />
+      {children}
+    </label>
+  )
+}
+</file>
+
+<file path="src/shared/ui/priority-field/priorityChoiceVariants.ts">
+import { cva } from 'class-variance-authority'
+
+export const priorityChoiceVariants = cva(
+  'flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium has-checked:ring-1 has-checked:ring-current',
+  {
+    variants: {
+      priority: {
+        low: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+        medium: 'border-amber-200 bg-amber-50 text-amber-900',
+        high: 'border-rose-200 bg-rose-50 text-rose-900',
+      },
+    },
+  },
+)
+</file>
+
+<file path="src/shared/ui/priority-field/PriorityField.tsx">
+import type { ComponentProps } from 'react'
+import { Select } from '../field'
+import { FloatingLabel } from '../floating-label'
+import type { PriorityTone } from '../priority-label'
+
+type Props = ComponentProps<'select'> & {
+  id: string
+  options: readonly { value: PriorityTone; label: string }[]
+}
+
+export function PriorityField({ id, options, ...props }: Props) {
+  return (
+    <div className="relative min-w-0 pt-3">
+      <FloatingLabel htmlFor={id}>Приоритет</FloatingLabel>
+      <Select id={id} aria-label="Приоритет дела" {...props}>
+        {options.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
+      </Select>
+    </div>
+  )
+}
+</file>
+
+<file path="src/shared/ui/priority-label/index.ts">
+export { PriorityLabel, type PriorityTone } from './PriorityLabel'
+</file>
+
+<file path="src/shared/ui/priority-label/PriorityLabel.tsx">
+import { cva } from 'class-variance-authority'
+import type { ReactNode } from 'react'
+
+export type PriorityTone = 'low' | 'medium' | 'high'
+
+const priorityBadge = cva('inline-flex rounded-full px-2.5 py-1 text-xs font-semibold', {
+  variants: {
+    priority: {
+      low: 'bg-emerald-100 text-emerald-900',
+      medium: 'bg-amber-100 text-amber-900',
+      high: 'bg-rose-100 text-rose-900',
+    },
+  },
+})
+
+export function PriorityLabel({
+  priority,
+  children,
+}: {
+  priority: PriorityTone
+  children: ReactNode
+}) {
+  return <span className={priorityBadge({ priority })}>{children}</span>
+}
+</file>
+
+<file path="src/shared/ui/search-field/index.ts">
+export { SearchField } from './SearchField'
+</file>
+
+<file path="src/shared/ui/search-field/SearchField.tsx">
+import { Search, X } from 'lucide-react'
+import { useRef } from 'react'
+import { Button } from '../button'
+import { Input } from '../field'
+
+type Props = {
+  label: string
+  placeholder: string
+  value: string
+  onChange: (value: string) => void
+}
+
+export function SearchField({ label, placeholder, value, onChange }: Props) {
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  function clearSearch() {
+    onChange('')
+    inputRef.current?.focus()
+  }
+
+  return (
+    <form
+      role="search"
+      className="flex min-w-0 items-center gap-2"
+      onSubmit={(event) => event.preventDefault()}
+    >
+      <div className="relative min-w-0 flex-1">
+        <Search
+          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-600"
+          size={18}
+          aria-hidden
+        />
+        <Input
+          ref={inputRef}
+          type="search"
+          className="pl-10 [&::-webkit-search-cancel-button]:appearance-none"
+          aria-label={label}
+          placeholder={placeholder}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          onKeyDown={(event) => {
+            if (value && event.key === 'Escape') {
+              event.preventDefault()
+              clearSearch()
+            }
+          }}
+        />
+      </div>
+      {value && (
+        <Button size="icon" variant="secondary" aria-label="Очистить запрос" onClick={clearSearch}>
+          <X size={17} aria-hidden />
+        </Button>
+      )}
+    </form>
+  )
+}
+</file>
+
+<file path="src/shared/ui/index.ts">
+export { Button, buttonVariants } from './button'
+export { ConfirmDialog } from './confirm-dialog'
+export { DateStamp } from './date-stamp'
+export { EmptyState } from './empty-state'
+export { Field, Input, Select } from './field'
+export { FloatingLabel } from './floating-label'
+export { Modal } from './modal'
+export { PriorityChoice, PriorityField } from './priority-field'
+export { PriorityLabel, type PriorityTone } from './priority-label'
+export { SearchField } from './search-field'
+</file>
+
+<file path="src/widgets/workspace-header/component/WorkspaceHeader.tsx">
+import { useMatch, useSearchParams } from 'react-router-dom'
+import { clearSearchQuery, setSearchQuery, useSearchQuery } from '@/features/search'
+import { SearchField } from '@/shared/ui'
+import { WorkspaceHeaderActions } from './actions'
+import { WorkspaceLogo } from './logo'
+
+export function WorkspaceHeader() {
+  const [params, setParams] = useSearchParams()
+  const notebookId = useMatch('/notebooks/:notebookId')?.params.notebookId
+  const query = useSearchQuery(notebookId)
+
+  function setQuery(value: string) {
+    setSearchQuery(value, notebookId)
+    if (!params.has('task')) return
+
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        next.delete('task')
+        return next
+      },
+      { replace: true },
+    )
+  }
+
+  return (
+    <header className="border-b border-slate-200 bg-white">
+      <div className="mx-auto grid min-h-18 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 lg:grid-cols-[1fr_minmax(0,32.5rem)_1fr]">
+        <WorkspaceLogo onClick={() => clearSearchQuery()} />
+        <div className="col-span-2 row-start-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:row-start-1">
+          <SearchField
+            label={notebookId ? 'Поиск по делам блокнота' : 'Поиск по блокнотам и делам'}
+            placeholder={notebookId ? 'Поиск дел в этом блокноте' : 'Найти дело или блокнот'}
+            value={query}
+            onChange={setQuery}
+          />
+        </div>
+        <WorkspaceHeaderActions />
+      </div>
+    </header>
+  )
+}
+</file>
+
+<file path="src/widgets/workspace-header/index.ts">
+export { WorkspaceHeader } from './component/WorkspaceHeader'
+</file>
+
+<file path="src/main.tsx">
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { RouterProvider } from 'react-router-dom'
+import { StorageSyncProvider } from './app/providers/StorageSyncProvider'
+import { router } from './app/router'
+import './app/styles.css'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <StorageSyncProvider>
+      <RouterProvider router={router} />
+    </StorageSyncProvider>
+  </StrictMode>,
+)
+</file>
+
+<file path="package.json">
+{
+  "name": "todo-web-dev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src e2e *.ts"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "5.9.2",
+    "@radix-ui/react-dialog": "1.3.4",
+    "@tanstack/react-store": "0.8.1",
+    "class-variance-authority": "0.7.1",
+    "lucide-react": "0.545.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.93.0",
+    "react-router-dom": "7.18.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "prettier": { "semi": false, "singleQuote": true, "trailingComma": "all", "printWidth": 100 }
+}
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node", "vite/client"],
+    "jsx": "react-jsx",
+    "paths": { "@/*": ["./src/*"] },
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "e2e", "*.config.ts"]
+}
+</file>
+
+</files>

@@ -9,3 +9,4 @@ export {
   notebookTitleLimit,
   type Notebook,
 } from '@/shared/model/workspace'
+export { NotebookCard } from './ui/notebook-card'
